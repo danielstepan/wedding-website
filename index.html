@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Our Wedding · Hello, world!</title>
+  <title>Our Wedding · 16 October 2027 · Habrovany u Brna</title>
   <style>
     body {
       margin: 0;
@@ -16,8 +16,8 @@
       font-family: Georgia, serif;
       text-align: center;
     }
-    main { padding: 3rem 1rem; }
-    svg { width: 10rem; color: #a7773e; }
+    main { padding: 2rem 1rem; }
+    svg { width: 8rem; color: #a7773e; }
     header {
       margin: 2rem 0 1rem;
       font: 600 .75rem system-ui, sans-serif;
@@ -26,11 +26,19 @@
     }
     h1 {
       margin: 0;
-      font-size: clamp(2.9rem, 11vw, 7rem);
+      font-size: clamp(2rem, 10.5vw, 6rem);
       font-weight: normal;
       letter-spacing: -.055em;
     }
-    p { font-size: clamp(1.1rem, 3vw, 1.4rem); line-height: 1.6; }
+    p { font-size: clamp(1.15rem, 3vw, 1.4rem); line-height: 1.5; margin: .75rem 0 0; }
+    .venue::before {
+      content: "";
+      display: block;
+      width: 4rem;
+      margin: 1.6rem auto;
+      border-top: 1px solid #a7773e;
+    }
+    .venue strong { font-size: 1.3em; font-weight: normal; }
     main::after {
       content: "♥";
       display: block;
@@ -46,9 +54,10 @@
       <circle cx="100" cy="58" r="32"/>
       <path d="M80 24V5 M65 25l-6-12 M95 25l6-12 M18 48l-8-3 M142 48l8-3" stroke-linecap="round"/>
     </svg>
-    <header>Our wedding</header>
-    <h1>Hello, <em>world!</em></h1>
-    <p>We’re getting married!<br>More details coming soon.</p>
+    <header>We’re getting married!</header>
+    <h1><time datetime="2027-10-16">16 <em>October</em> 2027</time></h1>
+    <p>Saturday · Ceremony at <time datetime="13:00">13:00</time></p>
+    <p class="venue" lang="cs"><strong>Zámecká oranžerie</strong><br>Habrovany u Brna</p>
   </main>
 </body>
 </html>
