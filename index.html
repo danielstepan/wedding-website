@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Wedding · Hello, world!</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: #faf6ed;
+      color: #334d40;
+      font-family: Georgia, serif;
+      text-align: center;
+    }
+    main { padding: 3rem 1rem; }
+    svg { width: 10rem; color: #a7773e; }
+    header {
+      margin: 2rem 0 1rem;
+      font: 600 .75rem system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .3em;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.9rem, 11vw, 7rem);
+      font-weight: normal;
+      letter-spacing: -.055em;
+    }
+    p { font-size: clamp(1.1rem, 3vw, 1.4rem); line-height: 1.6; }
+    main::after {
+      content: "♥";
+      display: block;
+      color: #aa5146;
+      margin-top: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <svg viewBox="0 0 160 96" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="60" cy="58" r="32"/>
+      <circle cx="100" cy="58" r="32"/>
+      <path d="M80 24V5 M65 25l-6-12 M95 25l6-12 M18 48l-8-3 M142 48l8-3" stroke-linecap="round"/>
+    </svg>
+    <header>Our wedding</header>
+    <h1>Hello, <em>world!</em></h1>
+    <p>We’re getting married!<br>More details coming soon.</p>
+  </main>
+</body>
+</html>
