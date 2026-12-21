@@ -16,8 +16,38 @@
       font-family: Georgia, serif;
       text-align: center;
     }
-    main { padding: 2rem 1rem; }
-    svg { width: 8rem; color: #a7773e; }
+    main { padding: 4.5rem 1rem 3rem; }
+    main svg { width: 8rem; color: #a7773e; }
+    #languages {
+      position: absolute;
+      top: .65rem;
+      right: clamp(.5rem, 3vw, 2rem);
+      display: flex;
+      gap: .25rem;
+    }
+    #languages[hidden] { display: none; }
+    button {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: inherit;
+      font: 600 .68rem system-ui, sans-serif;
+      letter-spacing: .08em;
+      min-width: 46px;
+      min-height: 48px;
+      cursor: pointer;
+    }
+    button svg {
+      display: block;
+      width: 24px;
+      margin: 0 auto 4px;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px #334d4022;
+    }
+    button[aria-pressed="true"] { border-color: #a7773e; }
+    button:hover { background: #a7773e12; }
+    button:focus-visible { outline: 2px solid currentColor; }
+    html:lang(es) h1 { font-size: clamp(1.6rem, 8.3vw, 5rem); }
     header {
       margin: 2rem 0 1rem;
       font: 600 .75rem system-ui, sans-serif;
@@ -71,6 +101,30 @@
   </style>
 </head>
 <body>
+  <div id="languages" role="group" aria-label="Language" hidden>
+    <button lang="cs" title="Čeština" aria-label="Čeština">
+      <svg viewBox="0 0 36 24" aria-hidden="true">
+        <path fill="white" d="M0 0h36v24H0z"/>
+        <path fill="#d7141a" d="M0 12h36v12H0z"/>
+        <path fill="#11457e" d="M0 0l18 12L0 24z"/>
+      </svg>CS
+    </button>
+    <button lang="es" title="Español" aria-label="Español">
+      <svg viewBox="0 0 36 24" aria-hidden="true">
+        <path fill="#aa151b" d="M0 0h36v24H0z"/>
+        <path fill="#f1bf00" d="M0 6h36v12H0z"/>
+      </svg>ES
+    </button>
+    <button lang="en" title="English" aria-label="English">
+      <svg viewBox="0 0 36 24" aria-hidden="true">
+        <path fill="#012169" d="M0 0h36v24H0z"/>
+        <path stroke="white" stroke-width="5" d="M0 0l36 24M36 0L0 24"/>
+        <path stroke="#c8102e" stroke-width="2" d="M0 0l36 24M36 0L0 24"/>
+        <path stroke="white" stroke-width="8" d="M18 0v24M0 12h36"/>
+        <path stroke="#c8102e" stroke-width="5" d="M18 0v24M0 12h36"/>
+      </svg>EN
+    </button>
+  </div>
   <main>
     <svg viewBox="0 0 160 96" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <circle cx="60" cy="58" r="32"/>
@@ -79,7 +133,7 @@
     </svg>
     <header>We’re getting married!</header>
     <h1><time datetime="2027-10-16">16 <em>October</em> 2027</time></h1>
-    <p>Saturday · Ceremony at <time id="ceremony" datetime="2027-10-16T13:00:00+02:00">13:00</time></p>
+    <p><span id="schedule">Saturday · Ceremony at</span> <time id="ceremony" datetime="2027-10-16T13:00:00+02:00">13:00</time></p>
     <p class="venue" lang="cs"><strong>Zámecká oranžerie</strong><br>Habrovany u Brna</p>
     <div id="countdown" role="timer" aria-label="Time until the ceremony" hidden>
       <span><b></b>Days</span>
@@ -92,6 +146,53 @@
     const ceremony = Date.parse(document.querySelector('#ceremony').dateTime);
     const timer = document.querySelector('#countdown');
     const digits = timer.querySelectorAll('b');
+    const languages = document.querySelector('#languages');
+    const buttons = languages.querySelectorAll('button');
+    const copy = {
+      cs: {
+        language: 'Jazyk', title: 'Naše svatba', heading: 'Budeme se brát!',
+        date: ['16. ', 'října', ' 2027'], schedule: 'Sobota · Obřad ve',
+        countdown: 'Do začátku obřadu', units: ['Dny', 'Hodiny', 'Minuty', 'Sekundy']
+      },
+      es: {
+        language: 'Idioma', title: 'Nuestra boda', heading: '¡Nos casamos!',
+        date: ['16 de ', 'octubre', ' de 2027'], schedule: 'Sábado · Ceremonia a las',
+        countdown: 'Tiempo hasta la ceremonia', units: ['Días', 'Horas', 'Minutos', 'Segundos']
+      },
+      en: {
+        language: 'Language', title: 'Our Wedding', heading: 'We’re getting married!',
+        date: ['16 ', 'October', ' 2027'], schedule: 'Saturday · Ceremony at',
+        countdown: 'Time until the ceremony', units: ['Days', 'Hours', 'Minutes', 'Seconds']
+      }
+    };
+
+    function setLanguage(code) {
+      const text = copy[code];
+      document.documentElement.lang = code;
+      document.title = text.title + ' · ' + text.date.join('') + ' · Habrovany u Brna';
+      document.querySelector('header').textContent = text.heading;
+      const month = document.createElement('em');
+      month.textContent = text.date[1];
+      document.querySelector('h1 time').replaceChildren(text.date[0], month, text.date[2]);
+      document.querySelector('#schedule').textContent = text.schedule;
+      timer.setAttribute('aria-label', text.countdown);
+      digits.forEach((digit, i) => { digit.nextSibling.textContent = text.units[i]; });
+      languages.setAttribute('aria-label', text.language);
+      buttons.forEach(button => button.setAttribute('aria-pressed', button.lang === code));
+    }
+
+    const preferenceKey = 'wedding-language';
+    let saved;
+    try { saved = localStorage.getItem(preferenceKey); } catch { /* Storage is optional. */ }
+    const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
+    const detected = preferred.map(tag => tag.toLowerCase().split('-')[0])
+      .find(code => Object.hasOwn(copy, code));
+    setLanguage(Object.hasOwn(copy, saved) ? saved : detected || 'en');
+    buttons.forEach(button => button.addEventListener('click', () => {
+      setLanguage(button.lang);
+      try { localStorage.setItem(preferenceKey, button.lang); } catch { /* Session only. */ }
+    }));
+    languages.hidden = false;
 
     function updateCountdown() {
       const remaining = ceremony - Date.now();
