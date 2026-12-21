@@ -92,6 +92,62 @@
       #countdown:not([hidden]) { grid-template-columns: repeat(2, 1fr); row-gap: 1rem; }
       #countdown span:nth-child(3) { border: 0; }
     }
+    #programme {
+      max-width: 31rem;
+      margin: 3.5rem auto 0;
+      padding-top: 2rem;
+      border-top: 1px solid #a7773e66;
+    }
+    h2 {
+      margin: 0;
+      font: italic clamp(2rem, 7vw, 2.8rem) Georgia, serif;
+      letter-spacing: -.035em;
+    }
+    #programme ol {
+      margin: 2rem 0 1.5rem;
+      padding: 0;
+      list-style: none;
+      text-align: left;
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      line-height: 1.35;
+    }
+    #programme li {
+      display: grid;
+      grid-template-columns: 5.2em 1fr;
+      gap: 1em;
+    }
+    #programme li > span {
+      grid-column: 2;
+      position: relative;
+      padding-left: 1em;
+    }
+    #programme li:not(:last-child) > span {
+      padding-bottom: 1.1em;
+      border-left: 1px solid #a7773e77;
+    }
+    #programme li > span::before {
+      content: "";
+      position: absolute;
+      left: -.2em;
+      top: .48em;
+      width: .4em;
+      height: .4em;
+      background: #a7773e;
+      transform: rotate(45deg);
+    }
+    #programme time {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    #programme p { font-size: 1.05rem; font-style: italic; text-wrap: balance; }
+    @media (max-width: 26rem) {
+      #programme li { grid-template-columns: 4em 1fr; gap: .7em; }
+    }
+    @media (max-width: 22rem) {
+      #programme li { display: block; }
+      #programme li > span { display: block; }
+      #programme time { display: block; text-align: left; padding-left: 1em; }
+    }
     main::after {
       content: "♥";
       display: block;
@@ -138,6 +194,17 @@
       <span><b></b>Minutes</span>
       <span><b></b>Seconds</span>
     </div>
+    <section id="programme" aria-labelledby="programme-title">
+      <h2 id="programme-title">Tentative schedule</h2>
+      <ol>
+        <li><time datetime="12:30">≈ 12:30</time><span>Guest arrival</span></li>
+        <li><time datetime="13:00">13:00</time><span>Ceremony in the park in Habrovany</span></li>
+        <li><span>Wedding photos</span></li>
+        <li><span>Back to the orangery for wedding traditions</span></li>
+        <li><span>Lunch</span></li>
+      </ol>
+      <p>We’ll share the rest of the day’s plans soon.</p>
+    </section>
   </main>
   <script>
     const ceremony = Date.parse(document.querySelector('#ceremony').dateTime);
@@ -149,17 +216,29 @@
       cs: {
         language: 'Jazyk', title: 'Naše svatba', heading: 'Budeme se brát!',
         date: ['16. ', 'října', ' 2027'], schedule: 'Sobota · Obřad ve',
-        countdown: 'Do začátku obřadu', units: ['Dny', 'Hodiny', 'Minuty', 'Sekundy']
+        countdown: 'Do začátku obřadu', units: ['Dny', 'Hodiny', 'Minuty', 'Sekundy'],
+        programme: 'Předběžný program',
+        events: ['Příjezd hostů', 'Obřad v parku v Habrovanech', 'Společné focení',
+          'Návrat do oranžerie a svatební tradice', 'Svatební oběd'],
+        note: 'Zbytek programu ještě ladíme. Podrobnosti doplníme později.'
       },
       es: {
         language: 'Idioma', title: 'Nuestra boda', heading: '¡Nos casamos!',
         date: ['16 de ', 'octubre', ' de 2027'], schedule: 'Sábado · Ceremonia a las',
-        countdown: 'Tiempo hasta la ceremonia', units: ['Días', 'Horas', 'Minutos', 'Segundos']
+        countdown: 'Tiempo hasta la ceremonia', units: ['Días', 'Horas', 'Minutos', 'Segundos'],
+        programme: 'Programa tentativo',
+        events: ['Llegada de los invitados', 'Ceremonia en el parque de Habrovany', 'Sesión de fotos',
+          'Regreso a la Oranžerie para las tradiciones de la boda', 'Comida'],
+        note: 'Aún estamos preparando el resto del programa. Pronto les contaremos más.'
       },
       en: {
         language: 'Language', title: 'Our Wedding', heading: 'We’re getting married!',
         date: ['16 ', 'October', ' 2027'], schedule: 'Saturday · Ceremony at',
-        countdown: 'Time until the ceremony', units: ['Days', 'Hours', 'Minutes', 'Seconds']
+        countdown: 'Time until the ceremony', units: ['Days', 'Hours', 'Minutes', 'Seconds'],
+        programme: 'Tentative schedule',
+        events: ['Guest arrival', 'Ceremony in the park in Habrovany', 'Wedding photos',
+          'Back to the orangery for wedding traditions', 'Lunch'],
+        note: 'We’ll share the rest of the day’s plans soon.'
       }
     };
 
@@ -172,6 +251,11 @@
       month.textContent = text.date[1];
       document.querySelector('h1 time').replaceChildren(text.date[0], month, text.date[2]);
       document.querySelector('#schedule').textContent = text.schedule;
+      document.querySelector('#programme-title').textContent = text.programme;
+      document.querySelectorAll('#programme li span').forEach((item, i) => {
+        item.textContent = text.events[i];
+      });
+      document.querySelector('#programme p').textContent = text.note;
       timer.setAttribute('aria-label', text.countdown);
       digits.forEach((digit, i) => { digit.nextSibling.textContent = text.units[i]; });
       languages.setAttribute('aria-label', text.language);
