@@ -5,19 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Our Wedding · 16 October 2027 · Habrovany u Brna</title>
   <style>
+    :root {
+      --ivory: #fffaf0;
+      --burgundy: #78233e;
+      --ink: #392f30;
+      --olive: #505931;
+      --tan: #bd9165;
+      --dusty-pink: #cf929d;
+    }
     body {
       margin: 0;
       min-height: 100vh;
       min-height: 100svh;
       display: grid;
       place-items: center;
-      background: #faf6ed;
-      color: #334d40;
+      background: var(--ivory);
+      color: var(--ink);
       font-family: Georgia, serif;
       text-align: center;
     }
     main { padding: 4.5rem 1rem 3rem; }
-    main svg { width: 8rem; color: #a7773e; }
+    main svg { width: 8rem; color: var(--tan); }
+    h1, h2, #countdown b, #programme time { color: var(--burgundy); }
     #languages {
       position: absolute;
       top: .65rem;
@@ -42,10 +51,10 @@
       width: 24px;
       margin: 0 auto 4px;
       border-radius: 2px;
-      box-shadow: 0 0 0 1px #334d4022;
+      box-shadow: 0 0 0 1px var(--tan);
     }
-    button[aria-pressed="true"] { border-color: #a7773e; }
-    button:hover { background: #a7773e12; }
+    button[aria-pressed="true"] { border-color: var(--olive); color: var(--burgundy); }
+    button:hover { background: color-mix(in srgb, var(--dusty-pink) 20%, transparent); }
     button:focus-visible { outline: 2px solid currentColor; }
     html:lang(es) h1 { font-size: clamp(1.6rem, 8.3vw, 5rem); }
     header {
@@ -66,7 +75,7 @@
       display: block;
       width: 4rem;
       margin: 1.6rem auto;
-      border-top: 1px solid #a7773e;
+      border-top: 2px solid var(--dusty-pink);
     }
     .venue strong { font-size: 1.3em; font-weight: normal; }
     #countdown:not([hidden]) {
@@ -80,7 +89,7 @@
       text-transform: uppercase;
       letter-spacing: .14em;
     }
-    #countdown span + span { border-left: 1px solid #a7773e66; }
+    #countdown span + span { border-left: 1px solid var(--tan); }
     #countdown b {
       display: block;
       font: normal clamp(2rem, 8.8vw, 3.75rem)/1 Georgia, serif;
@@ -96,7 +105,7 @@
       max-width: 31rem;
       margin: 3.5rem auto 0;
       padding-top: 2rem;
-      border-top: 1px solid #a7773e66;
+      border-top: 1px solid var(--dusty-pink);
     }
     h2 {
       margin: 0;
@@ -123,7 +132,7 @@
     }
     #programme li:not(:last-child) > span {
       padding-bottom: 1.1em;
-      border-left: 1px solid #a7773e77;
+      border-left: 1px solid var(--tan);
     }
     #programme li > span::before {
       content: "";
@@ -132,7 +141,7 @@
       top: .48em;
       width: .4em;
       height: .4em;
-      background: #a7773e;
+      background: var(--dusty-pink);
       transform: rotate(45deg);
     }
     #programme time {
@@ -151,7 +160,7 @@
     main::after {
       content: "♥";
       display: block;
-      color: #aa5146;
+      color: var(--dusty-pink);
       margin-top: 2.5rem;
     }
   </style>
