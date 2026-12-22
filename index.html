@@ -25,7 +25,13 @@
       text-align: center;
     }
     main { padding: 4.5rem 1rem 3rem; }
-    main svg { width: 8rem; color: var(--tan); }
+    main svg { width: 5rem; color: var(--tan); }
+    .logo {
+      display: block;
+      width: min(80vw, 26rem);
+      height: auto;
+      margin: 1.25rem auto 0;
+    }
     h1, h2, #countdown b, #programme time { color: var(--burgundy); }
     #languages {
       position: absolute;
@@ -193,6 +199,7 @@
       <circle cx="100" cy="58" r="32"/>
       <path d="M80 24V5 M65 25l-6-12 M95 25l6-12 M18 48l-8-3 M142 48l8-3" stroke-linecap="round"/>
     </svg>
+    <img class="logo" src="samantha-daniel.svg" width="571" height="173" alt="Samantha &amp; Daniel">
     <header>We’re getting married!</header>
     <h1><time datetime="2027-10-16">16 <em>October</em> 2027</time></h1>
     <p><span id="schedule">Saturday · Ceremony at</span> <time id="ceremony" datetime="2027-10-16T13:00:00+02:00">13:00</time></p>
