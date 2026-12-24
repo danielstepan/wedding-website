@@ -4,171 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Our Wedding · 16 October 2027 · Habrovany u Brna</title>
-  <style>
-    :root {
-      --ivory: #fffaf0;
-      --burgundy: #78233e;
-      --ink: #000000;
-      --olive: #505931;
-      --tan: #bd9165;
-      --dusty-pink: #cf929d;
-    }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      background: var(--ivory);
-      color: var(--ink);
-      font-family: Georgia, serif;
-      text-align: center;
-    }
-    main { padding: 4.5rem 1rem 3rem; }
-    .logo {
-      display: block;
-      width: min(80vw, 26rem);
-      height: auto;
-      margin: 1.25rem auto 0;
-    }
-    h1, h2, #countdown b, #programme time { color: var(--burgundy); }
-    #languages {
-      position: absolute;
-      top: .65rem;
-      right: clamp(.5rem, 3vw, 2rem);
-      display: flex;
-      gap: .25rem;
-    }
-    #languages[hidden] { display: none; }
-    button {
-      background: transparent;
-      border: 0;
-      border-bottom: 2px solid transparent;
-      color: inherit;
-      font: 600 .68rem system-ui, sans-serif;
-      letter-spacing: .08em;
-      min-width: 46px;
-      min-height: 48px;
-      cursor: pointer;
-    }
-    button svg, button img {
-      display: block;
-      width: 24px;
-      margin: 0 auto 4px;
-      border-radius: 2px;
-      box-shadow: 0 0 0 1px var(--tan);
-    }
-    button[aria-pressed="true"] { border-color: var(--olive); color: var(--burgundy); }
-    button:hover { background: color-mix(in srgb, var(--dusty-pink) 20%, transparent); }
-    button:focus-visible { outline: 2px solid currentColor; }
-    html:lang(es) h1 { font-size: clamp(1.6rem, 8.3vw, 5rem); }
-    header {
-      margin: 2rem 0 1rem;
-      font: 600 .75rem system-ui, sans-serif;
-      text-transform: uppercase;
-      letter-spacing: .3em;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(2rem, 10.5vw, 6rem);
-      font-weight: normal;
-      letter-spacing: -.055em;
-    }
-    p { font-size: clamp(1.15rem, 3vw, 1.4rem); line-height: 1.5; margin: .75rem 0 0; }
-    .venue::before {
-      content: "";
-      display: block;
-      width: 4rem;
-      margin: 1.6rem auto;
-      border-top: 2px solid var(--dusty-pink);
-    }
-    .venue strong { font-size: 1.3em; font-weight: normal; }
-    #countdown:not([hidden]) {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      max-width: 32rem;
-      margin: 2.25rem auto 0;
-    }
-    #countdown span {
-      font: 500 clamp(.55rem, 2.4vw, .68rem) system-ui, sans-serif;
-      text-transform: uppercase;
-      letter-spacing: .14em;
-    }
-    #countdown span + span { border-left: 1px solid var(--tan); }
-    #countdown b {
-      display: block;
-      font: normal clamp(2rem, 8.8vw, 3.75rem)/1 Georgia, serif;
-      font-variant-numeric: lining-nums tabular-nums;
-      letter-spacing: -.04em;
-      margin-bottom: .6rem;
-    }
-    @media (max-width: 22rem) {
-      #countdown:not([hidden]) { grid-template-columns: repeat(2, 1fr); row-gap: 1rem; }
-      #countdown span:nth-child(3) { border: 0; }
-    }
-    #programme {
-      max-width: 31rem;
-      margin: 3.5rem auto 0;
-      padding-top: 2rem;
-      border-top: 1px solid var(--dusty-pink);
-    }
-    h2 {
-      margin: 0;
-      font: italic clamp(2rem, 7vw, 2.8rem) Georgia, serif;
-      letter-spacing: -.035em;
-    }
-    #programme ol {
-      margin: 2rem 0 1.5rem;
-      padding: 0;
-      list-style: none;
-      text-align: left;
-      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
-      line-height: 1.35;
-    }
-    #programme li {
-      display: grid;
-      grid-template-columns: 5.2em 1fr;
-      gap: 1em;
-    }
-    #programme li > span {
-      grid-column: 2;
-      position: relative;
-      padding-left: 1em;
-    }
-    #programme li:not(:last-child) > span {
-      padding-bottom: 1.1em;
-      border-left: 1px solid var(--tan);
-    }
-    #programme li > span::before {
-      content: "";
-      position: absolute;
-      left: -.2em;
-      top: .48em;
-      width: .4em;
-      height: .4em;
-      background: var(--dusty-pink);
-      transform: rotate(45deg);
-    }
-    #programme time {
-      text-align: right;
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-    #programme p { font-size: 1.05rem; font-style: italic; text-wrap: balance; }
-    @media (max-width: 26rem) {
-      #programme li { grid-template-columns: 4em 1fr; gap: .7em; }
-    }
-    @media (max-width: 22rem) {
-      #programme li { display: block; }
-      #programme li > span { display: block; }
-      #programme time { display: block; text-align: left; padding-left: 1em; }
-    }
-    main::after {
-      content: "♥";
-      display: block;
-      color: var(--dusty-pink);
-      margin-top: 2.5rem;
-    }
-  </style>
+  <link rel="icon" href="art/ampersand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div id="languages" role="group" aria-label="Language" hidden>
@@ -193,27 +30,35 @@
     </button>
   </div>
   <main>
-    <img class="logo" src="samantha-daniel.svg" width="571" height="173" alt="Samantha &amp; Daniel">
-    <header>We’re getting married!</header>
-    <h1><time datetime="2027-10-16">16 <em>October</em> 2027</time></h1>
-    <p><span id="schedule">Saturday · Ceremony at</span> <time id="ceremony" datetime="2027-10-16T13:00:00+02:00">13:00</time></p>
-    <p class="venue" lang="cs"><strong>Zámecká oranžerie</strong><br>Habrovany u Brna</p>
-    <div id="countdown" role="timer" aria-label="Time until the ceremony" hidden>
-      <span><b></b>Days</span>
-      <span><b></b>Hours</span>
-      <span><b></b>Minutes</span>
-      <span><b></b>Seconds</span>
+    <div class="invitation">
+      <img class="chandelier" src="art/chandelier.svg" width="287" height="394" alt="">
+      <header>We’re getting married!</header>
+      <img class="logo" src="samantha-daniel.svg" width="571" height="173" alt="Samantha &amp; Daniel">
+      <h1><time datetime="2027-10-16">16 <em>October</em> 2027</time></h1>
+      <p><span id="schedule">Saturday · Ceremony at</span> <time id="ceremony" datetime="2027-10-16T13:00:00+02:00">13:00</time></p>
+      <p class="venue" lang="cs"><strong>Zámecká oranžerie</strong><br>Habrovany u Brna</p>
+      <div id="countdown" role="timer" aria-label="Time until the ceremony" hidden>
+        <span><b></b>Days</span>
+        <span><b></b>Hours</span>
+        <span><b></b>Minutes</span>
+        <span><b></b>Seconds</span>
+      </div>
+      <img class="table" src="art/table.svg" width="539" height="452" alt="">
     </div>
+
     <section id="programme" aria-labelledby="programme-title">
-      <h2 id="programme-title">Tentative schedule</h2>
-      <ol>
-        <li><time datetime="12:30">≈ 12:30</time><span>Guest arrival</span></li>
-        <li><time datetime="13:00">13:00</time><span>Ceremony in the park in Habrovany</span></li>
-        <li><span>Group photos</span></li>
-        <li><span>Back to the orangery for wedding traditions</span></li>
-        <li><span>Lunch</span></li>
-      </ol>
-      <p>We’ll share the rest of the day’s plans soon.</p>
+      <div>
+        <h2 id="programme-title">Tentative schedule</h2>
+        <ol>
+          <li><time datetime="12:30">≈ 12:30</time><span>Guest arrival</span></li>
+          <li><time datetime="13:00">13:00</time><span>Ceremony in the park in Habrovany</span></li>
+          <li><span>Group photos</span></li>
+          <li><span>Back to the orangery for wedding traditions</span></li>
+          <li><span>Lunch</span></li>
+        </ol>
+        <p>We’ll share the rest of the day’s plans soon.</p>
+      </div>
+      <img class="coupe" src="art/coupe.svg" width="419" height="628" alt="">
     </section>
   </main>
   <script>

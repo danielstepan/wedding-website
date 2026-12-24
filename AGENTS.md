@@ -4,7 +4,7 @@
 
 Use the frontend-design skill when available for visual work. Keep the site personal and easy to read on a phone. As details become available, make the date, venue, directions and RSVP easy to find, including for a guest returning on the wedding day.
 
-Use the couple's wedding palette of burgundy, olive green, ivory, tan and dusty pink. Use black for body text and reserve olive for accents. Keep the rings free of floral decoration. Reuse the CSS variables in index.html. Follow the couple's references and approved stationery when supplied. Preserve spelling, accents and local date conventions. Never invent event details or publish sample guest information.
+Use the deep olive invitation and burgundy programme with ivory lettering, tan and dusty pink accents. Keep the couple’s two-line logo, the illustrated stationery and the S&D monogram. Reuse the CSS variables in style.css. Follow the couple's references and approved stationery when supplied. Preserve spelling, accents and local date conventions. Never invent event details or publish sample guest information.
 
 ## Implementation
 

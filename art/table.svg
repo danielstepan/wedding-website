@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="162 810 539 452" fill="none" stroke="#fff9e9" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="chair">
+      <path d="M0 0c2-29-13-41 0-51q1-6 10-7 6-7 16-6 4-6 12 0c17 0 16 15 15 25l2 13M4-6c2-23-14-39 1-43q20-18 37-8c11 1 4 25 10 34"/>
+    </g>
+    <g id="plate" stroke-width="2">
+      <path d="M-16 0c-2-6 31-7 32-1 0 6-31 6-32 1Zm4-1q12-4 23-1m-21 6q14 6 22-1m7-3 15-3m-14-1 18-3"/>
+    </g>
+    <g id="wine" stroke-width="2.3">
+      <path d="M-7-36q-2 17 7 17 8-2 6-17-2-4-13 0ZM0-19v18m-6 1q7-4 13 0-5 3-13 0Z"/>
+      <path d="M-6-29q7-2 12 0 0 10-6 10t-6-10" fill="#fff9e9"/>
+    </g>
+    <g id="bottle">
+      <path d="M-10-25c0-9 7-5 6-30l8 1c-2 22 6 21 6 29L9-2Q9 3-10 0Z"/>
+      <path d="M-8-24q8-1 16 1L7-7H-8Z" fill="#fff9e9" stroke="none"/>
+    </g>
+    <g id="taper" stroke-width="1.85">
+      <path d="M-3-7q1-31 3-42 3 19 2 42m-2-44q-3-2 0-9 3 7 0 9M-6-5l11-1Q1 3-6-5ZM-4 1q3-5 8 0"/>
+    </g>
+    <g id="candelabra" stroke-width="2.4">
+      <use href="#taper" x="-19" y="-36"/>
+      <use href="#taper" x="-12" y="-35"/>
+      <use href="#taper" y="-46"/>
+      <use href="#taper" x="13" y="-36"/>
+      <use href="#taper" x="21" y="-34"/>
+      <path d="M0-47Q-4-40 0-35c7 5-6 8 1 14L0-4m-9 4Q0-8 9 0-2 2-9 0Zm-9-36c-4 14 8 16 12 11 2-2-1-6-4-3m-3-7q-2 7 6 5t7 10q6-11 13-7 10 3 8-8m-8 0q1 7-8 4 1 10 10 9"/>
+    </g>
+    <g id="side">
+      <path d="M0 0q8-27 12-51c8-39 14-50 24-48 12 8-12 57-10 88q-6 12-3 32l1 37q-6 9-9-1 1-48-8-45-14-8-73-5M4-9q12-83 28-83 2 1 0 14L23-40 9-30m13-3-15 13M-2 1q-54 1-61-4m70 20q4 23-4 45l3 19q-4 10-9 2c1-11 5-30 2-49-2-27-7-31-29-27-35 5-31 24-37 47m-6-25q-2-16 4-27"/>
+    </g>
+    <clipPath id="second"><path d="M555 983L556 907 596 895 595 820 700 820V1080H593V1040L602 992 619 936Q621 909 604 923L590 958Z"/></clipPath>
+    <clipPath id="third"><path d="M587 950L605 889 691 843V1040H630L646 909Q648 878 631 900L614 938Z"/></clipPath>
+    <clipPath id="fourth"><path d="M629 902L646 860H700V1020H656L672 890Q670 865 653 894L644 915Z"/></clipPath>
+  </defs>
+  <style>@media (max-width: 250px) { svg { stroke-width: 3.8; } }</style>
+  <filter id="ink" x="-4%" y="-4%" width="108%" height="108%">
+    <feTurbulence type="fractalNoise" baseFrequency=".066" numOctaves="3" result="paper"/>
+    <feDisplacementMap in="SourceGraphic" in2="paper" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <g filter="url(#ink)">
+    <!-- Chairs on the far side -->
+    <use href="#chair" transform="translate(272 973) rotate(-5) scale(.93)"/>
+    <use href="#chair" transform="translate(355 940) rotate(-10) scale(.72)"/>
+    <path d="M413 921q-8-24 0-30l12-5m-8 33q-9-25 8-26m60 1c-4-15-6-30 3-29 5-8 18-4 21 5l1 19m-21-3q-6-17 1-16c11-10 19-1 16 14"/>
+    <!-- Linen -->
+    <path d="M278 964q-16 35-13 83 2 36-4 48m3-17q-20 1-47 15m-15 7-31 19q-8 5 30 9c43 12 94 21 98-18l1-29m-3 45q19 1 29 10l25 6q10-2 26 10 26 6 18 13c-41 31-9 28 16 58 13 14 37 20 39 15q3-3 6 4l13 11c66-36 52-83 35-105l-12-10c-18-70-39-120-46-151m45 151c15 26 4 58 20 76m-66-227-8 86m-172-64q1-13 8-35l6-12 39-12m8-3 26-9m36-8 18-5m7-3 12-3m30-13 16-5m22-9 20-5m48-5 66 4m-175 91q95-54 175-92"/>
+    <path d="M283 983q4 48 10 81m-15-9c-3 26 13 55-4 61m-11-3-23 13m0-16q9-1 17-7m45-131q60 11 121 15m12 6q-3 66-10 91m-8 29q-4 22-15 36m3 47q17-19 36-32m2-53q15 52 5 59m-10 4-12 39m25 14c7-21 31-17 39-55m-98-44-21-7m-24-9-36-10" stroke-width="2"/>
+    <path fill="#fff9e9" stroke="none" d="M281 978q1 58 14 90l-4-29Zm142 110q9-56 13-80 1 52-13 80Zm66 53q-7-44-44-155l25 85Zm-86 57q29-21 38-37l-23 19Zm40-90q7 31 11 56l-1-24Z"/>
+    <!-- Place settings -->
+    <use href="#plate" x="477" y="943"/>
+    <use href="#plate" transform="translate(532 922) scale(.9)"/>
+    <use href="#plate" transform="translate(572 901) scale(.86)"/>
+    <use href="#plate" transform="translate(603 890) scale(.68)"/>
+    <use href="#wine" x="456" y="963"/>
+    <use href="#wine" transform="translate(512 929) scale(.78)"/>
+    <use href="#wine" transform="translate(524 902) scale(.73)"/>
+    <use href="#wine" transform="translate(556 906) scale(.72)"/>
+    <use href="#bottle" x="427" y="955"/>
+    <use href="#bottle" transform="translate(481 923) scale(.73)"/>
+    <use href="#candelabra" x="448" y="924"/>
+    <use href="#candelabra" transform="translate(542 902) scale(.8)"/>
+    <path d="M352 944q-8-5 1-5l7-1 3-6 8 1 6-4 6 3q11-6 16 3 16 3-5 9m-45-2q3 10 9 17l-2 6q8 6 30 4m11-4-4-6q6-3 6-13m-45-2q15 6 31 1m-59 8 24 2m56-27 10-2m23 6 9 1"/>
+    <!-- Near chairs -->
+    <g clip-path="url(#fourth)">
+      <use href="#side" transform="translate(663 928) skewX(-5) scale(.54 .55)"/>
+    </g>
+    <g clip-path="url(#third)">
+      <use href="#side" transform="translate(642 952) scale(.69)"/>
+      <path d="M596 949q8-23 51-18"/>
+    </g>
+    <g clip-path="url(#second)">
+      <use href="#side" transform="translate(612 981) scale(.77 .88)"/>
+      <path d="M553 989q-3-19 34-28m-29 17 26 3"/>
+    </g>
+    <use href="#side" transform="translate(576 1025)"/>
+    <path d="M504 1026q-4-12 16-25c16-16 32-11 58-6m-65 22 52 4m-73 115q15-24 21-45m-11-18 4 19-1 15m31-54q0 26 7 11l1-18m-34 51 24-27"/>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="211 0 287 394" fill="none" stroke="#fff9e9" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <path id="crystal" d="M0 0C-1 5-6 19 0 19S1 4 0 0Zm0 23h.1"/>
+    <g id="candle">
+      <path d="M-3 0q1-12 0-27l7-1L3 0M-1-32c-5-3 2-12 2-22 6 13 1 27-2 22ZM-18 2Q-13-3-3-1q0 7 6 0Q15-2 19 1L4 13Q-5 19-18 2ZM-3 20q4-5 6 0t-6 0M-8 2q2 2 3 0m10 0q2 2 3 0"/>
+    </g>
+    <g id="branch">
+      <use href="#candle" transform="translate(239 200) rotate(4)"/>
+      <use href="#candle" transform="translate(270 220) scale(.98)"/>
+      <use href="#candle" transform="translate(312 197) rotate(4) scale(1.07)"/>
+      <path d="M237 200c27 27 68 19 89-11q24-34 20-81M270 218c43 19 84-37 81-110M312 197c26 14 43-52 43-89M351 162c-7 58-48 103-64 71-5-11-17-2-9 5q6 2 6-4m26 4q-14 6-1 10c13 4 39-31 45-45m-26 35q2-9-5-6c-13 9 2 24 11 8q18-28 1-27-5 0-5 6t6 1M315 195q16 4 18 18"/>
+      <path d="M241 228q3 48 73 35m-44-13q5 52 85 46M246 238c7 53 73 61 108 69" stroke-dasharray=".1 8" stroke-width="4.3"/>
+      <path d="M238 232l3-3 3 3-3 3Zm29 12 3-2 3 3-3 2Zm-14 9 3-2 3 4-4 3Zm40 24 3-3 3 4-3 2Z"/>
+      <use href="#crystal" x="238" y="242"/>
+      <use href="#crystal" x="255" y="265"/>
+      <use href="#crystal" x="280" y="283"/>
+      <use href="#crystal" x="298" y="292"/>
+      <use href="#crystal" x="316" y="298"/>
+      <use href="#crystal" x="335" y="305"/>
+      <use href="#crystal" x="314" y="266"/>
+      <path d="M355 59q-8-17-14-6c-4-20-20-7-13 3s28 10 25-1l-1-3m-15 17c-4-26-19-20-17-10q0 11-12 8l-4-9q-5 3 1 5m5 5c20 8 22-12 45-11m-49 14q-7 5 0 8 6-1 0-8Zm14 0q-4 7 1 6t-1-6m12-5q-5 7 1 6t-1-6M321 72Q334 50 355 68"/>
+      <use href="#crystal" x="305" y="83"/>
+      <use href="#crystal" x="321" y="81"/>
+      <use href="#crystal" x="332" y="77"/>
+    </g>
+  </defs>
+  <style>@media (max-width: 150px) { svg { stroke-width: 2.4; } }</style>
+  <filter id="ink" x="-4%" y="-4%" width="108%" height="108%">
+    <feTurbulence type="fractalNoise" baseFrequency=".066" numOctaves="3" result="paper"/>
+    <feDisplacementMap in="SourceGraphic" in2="paper" scale="1.7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <g filter="url(#ink)">
+    <g transform="translate(0 45)">
+      <path d="M355-48v90" stroke-dasharray="2 7" stroke-width="4"/>
+      <path d="M355-40q-7 3 0 8 8-4 0-8m0 22q-5 6 0 8 6-5 0-8m0 23q-6 5 0 9 7-6 0-9m0 15q-6 3 0 9 8-4 0-9m-3 36-2-23 11 1-3 21"/>
+      <use href="#branch"/>
+      <use href="#branch" transform="translate(710 0) scale(-1 1)"/>
+      <path d="M339 109q14-5 33-1m-15 2q-4 54 0 137m-3-137-3 137m-9-139c6 73-25 98-19 142m44-141q-2 104 22 141M318 249q39-6 76 1-6 17-28 29l-1-5q-9-13-18 0l-1 5q-25-16-28-30Zm4 7q29-8 68 0m-68-4q2 17 7 0 3 15 8 0 3 17 8-1 5 18 9 0 5 16 10 0 3 16 8 0 4 16 8 2 4 16 8 0m-31 20q-11 0-5 12 9 8 10-6 0-5-5-6Z"/>
+      <path d="M341 71H370M340 81H371M339 91H371M341 100H370" stroke-width="4" stroke-dasharray=".2 7"/>
+      <use href="#crystal" transform="translate(355 314) scale(1.55 1.25)"/>
+    </g>
+  </g>
+</svg>
