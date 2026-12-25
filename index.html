@@ -38,7 +38,6 @@
       <img class="logo" src="samantha-daniel.svg" width="571" height="173" alt="Samantha &amp; Daniel">
       <h1><time datetime="2027-10-16">16 <em>October</em> 2027</time></h1>
       <p><span id="schedule">Saturday · Ceremony at</span> <time id="ceremony" datetime="2027-10-16T13:00:00+02:00">13:00</time></p>
-      <p class="venue" lang="cs"><strong>Zámecká oranžerie</strong><br>Habrovany u Brna</p>
       <div id="countdown" role="timer" aria-label="Time until the ceremony" hidden>
         <span><b></b>Days</span>
         <span><b></b>Hours</span>
@@ -47,6 +46,27 @@
       </div>
       <img class="table" src="art/table.svg" width="539" height="452" alt="">
     </div>
+
+    <section id="place" aria-labelledby="place-title">
+      <h2 id="place-title">The Place</h2>
+      <figure>
+        <img src="art/orangery.webp" width="1536" height="1024" loading="lazy"
+             alt="The orangery and its reflection in the pond">
+        <figcaption class="venue" lang="cs">
+          <strong>Zámecká oranžerie</strong><br>Habrovany u Brna
+        </figcaption>
+      </figure>
+      <section class="arrival" aria-labelledby="arrival-title">
+        <div>
+          <h3 id="arrival-title">How to arrive</h3>
+          <p>We’ll share more details about getting here soon.</p>
+          <a href="https://www.google.com/maps/place/Z%C3%A1meck%C3%A1+Oran%C5%BEerie+Habrovany/@49.2300469,16.8749742,17z/data=!3m1!4b1!4m6!3m5!1s0x4712efc3360c9785:0xa0c37c54e9b1fdbb!8m2!3d49.2300469!4d16.8775491!16s%2Fg%2F11rdz2dk9g">Open in Google Maps</a>
+        </div>
+        <iframe title="Map of Zámecká oranžerie in Habrovany u Brna" loading="lazy"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=16.8743,49.22875,16.8808,49.23135&amp;layer=mapnik&amp;marker=49.2300469,16.8775491"
+                allowfullscreen></iframe>
+      </section>
+    </section>
 
     <section id="programme" aria-labelledby="programme-title">
       <div>
@@ -77,6 +97,9 @@
         language: 'Jazyk', title: 'Naše svatba', heading: 'Budeme se brát!',
         date: ['16. ', 'října', ' 2027'], schedule: 'Sobota · Obřad ve',
         countdown: 'Do začátku obřadu', units: ['Dny', 'Hodiny', 'Minuty', 'Sekundy'],
+        place: 'Místo svatby', illustration: 'Oranžerie a její odraz na hladině rybníka',
+        arrival: 'Jak se tam dostat', travelNote: 'Podrobnosti o dopravě brzy doplníme.',
+        mapTitle: 'Zámecká oranžerie v Habrovanech u Brna na mapě', mapLink: 'Otevřít v Mapách Google',
         programme: 'Předběžný program',
         events: ['Příjezd hostů', 'Obřad v parku v Habrovanech',
           'Společné focení',
@@ -87,6 +110,9 @@
         language: 'Idioma', title: 'Nuestra boda', heading: '¡Nos casamos!',
         date: ['16 de ', 'octubre', ' de 2027'], schedule: 'Sábado · Ceremonia a las',
         countdown: 'Tiempo hasta la ceremonia', units: ['Días', 'Horas', 'Minutos', 'Segundos'],
+        place: 'El lugar', illustration: 'La Oranžerie y su reflejo en el estanque',
+        arrival: 'Cómo llegar', travelNote: 'Pronto les compartiremos más detalles sobre cómo llegar.',
+        mapTitle: 'Ubicación de Zámecká oranžerie en Habrovany u Brna', mapLink: 'Abrir en Google Maps',
         programme: 'Programa tentativo',
         events: ['Llegada de los invitados', 'Ceremonia en el parque de Habrovany',
           'Fotos en grupo',
@@ -97,6 +123,9 @@
         language: 'Language', title: 'Our Wedding', heading: 'We’re getting married!',
         date: ['16 ', 'October', ' 2027'], schedule: 'Saturday · Ceremony at',
         countdown: 'Time until the ceremony', units: ['Days', 'Hours', 'Minutes', 'Seconds'],
+        place: 'The Place', illustration: 'The orangery and its reflection in the pond',
+        arrival: 'How to arrive', travelNote: 'We’ll share more details about getting here soon.',
+        mapTitle: 'Map of Zámecká oranžerie in Habrovany u Brna', mapLink: 'Open in Google Maps',
         programme: 'Tentative schedule',
         events: ['Guest arrival', 'Ceremony in the park in Habrovany',
           'Group photos',
@@ -114,6 +143,12 @@
       month.textContent = text.date[1];
       document.querySelector('h1 time').replaceChildren(text.date[0], month, text.date[2]);
       document.querySelector('#schedule').textContent = text.schedule;
+      document.querySelector('#place-title').textContent = text.place;
+      document.querySelector('#place img').alt = text.illustration;
+      document.querySelector('#arrival-title').textContent = text.arrival;
+      document.querySelector('.arrival p').textContent = text.travelNote;
+      document.querySelector('.arrival a').textContent = text.mapLink;
+      document.querySelector('.arrival iframe').title = text.mapTitle;
       document.querySelector('#programme-title').textContent = text.programme;
       document.querySelectorAll('#programme li span').forEach((item, i) => {
         item.textContent = text.events[i];
