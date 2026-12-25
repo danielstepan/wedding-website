@@ -40,11 +40,11 @@ body {
 }
 img { display: block; height: auto; }
 h1, h2, p { margin: 0; font-weight: normal; }
-.invitation, #place, #programme {
+.invitation, #programme {
   position: relative;
   isolation: isolate;
 }
-.invitation::before, #place::before, #programme::before {
+.invitation::before, #programme::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -141,7 +141,7 @@ h1 + p {
   font-size: clamp(1.2rem, 1.6vw, 1.45rem);
   line-height: 1.3;
 }
-.venue::before {
+.invitation .venue::before {
   content: "";
   display: block;
   width: 3.25rem;
@@ -172,24 +172,25 @@ h1 + p {
 
 /* Venue and directions */
 #place {
-  background: var(--olive);
-  padding: 1rem 0 clamp(2.5rem, 5vw, 4rem);
-}
-#place img {
-  width: min(80%, 34rem);
-  margin: 1rem auto 0;
-  /* Map the paper to black, which is invisible with screen blending. */
-  filter: grayscale(1) contrast(2) brightness(1.8);
-  mix-blend-mode: screen;
-}
-.directions {
   background: var(--ivory);
   color: #000;
+  isolation: isolate;
   padding: clamp(3.5rem, 6vw, 6rem) 6vw;
+}
+#place figure { margin: 0; }
+#place img {
+  width: min(80vw, 34rem);
+  margin: .5rem auto;
+  /* Multiply lets the ivory paper show through behind the black lines. */
+  filter: grayscale(1) contrast(2) brightness(1.8) invert(1);
+  mix-blend-mode: multiply;
 }
 .arrival {
   max-width: 58rem;
   margin-inline: auto;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--tan);
   display: grid;
   grid-template-columns: 2fr 3fr;
   align-items: center;
