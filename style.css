@@ -40,11 +40,11 @@ body {
 }
 img { display: block; height: auto; }
 h1, h2, p { margin: 0; font-weight: normal; }
-.invitation, #programme {
+.invitation, #place, #programme {
   position: relative;
   isolation: isolate;
 }
-.invitation::before, #programme::before {
+.invitation::before, #place::before, #programme::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -99,7 +99,7 @@ button:focus-visible { outline: 2px solid currentColor; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: min(82svh, 54rem);
+  min-height: min(96svh, 62rem);
   padding: clamp(5rem, 10svh, 8rem) 1rem;
 }
 .chandelier, .table {
@@ -137,6 +137,18 @@ h1 + p {
   margin-top: .5rem;
   font-size: clamp(1.25rem, 1.7vw, 1.55rem);
 }
+.venue {
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  line-height: 1.3;
+}
+.venue::before {
+  content: "";
+  display: block;
+  width: 3.25rem;
+  margin: clamp(1.3rem, 3.5svh, 2.2rem) auto;
+  border-top: 1px solid var(--tan);
+}
+.venue strong { font: italic 1.48em/1.2 Cormorant, Georgia, serif; }
 #countdown:not([hidden]) {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -160,32 +172,24 @@ h1 + p {
 
 /* Venue and directions */
 #place {
+  background: var(--olive);
+  padding: 1rem 0 clamp(2.5rem, 5vw, 4rem);
+}
+#place img {
+  width: min(80%, 34rem);
+  margin: 1rem auto 0;
+  /* Map the paper to black, which is invisible with screen blending. */
+  filter: grayscale(1) contrast(2) brightness(1.8);
+  mix-blend-mode: screen;
+}
+.directions {
   background: var(--ivory);
   color: #000;
   padding: clamp(3.5rem, 6vw, 6rem) 6vw;
 }
-#place figure, .arrival {
+.arrival {
   max-width: 58rem;
   margin-inline: auto;
-}
-#place figure { margin-block: clamp(1.75rem, 3.5vw, 3rem) 0; }
-#place img {
-  width: 100%;
-  aspect-ratio: 1.86;
-  object-fit: cover;
-  outline: 1px solid var(--tan);
-  outline-offset: 5px;
-}
-.venue {
-  margin-top: clamp(1.75rem, 3vw, 2.5rem);
-  font-size: clamp(1.3rem, 1.8vw, 1.55rem);
-  line-height: 1.45;
-}
-.venue strong { font-size: 1.6em; font-weight: normal; }
-.arrival {
-  margin-top: clamp(2.5rem, 5vw, 4.5rem);
-  padding-top: clamp(2.5rem, 5vw, 4.5rem);
-  border-top: 1px solid var(--tan);
   display: grid;
   grid-template-columns: 2fr 3fr;
   align-items: center;
@@ -299,7 +303,6 @@ h2 {
     gap: 1.25rem;
     text-align: center;
   }
-  #place img { aspect-ratio: auto; }
   #programme {
     grid-template-columns: minmax(0, 31rem);
     padding: 4rem 6vw 3rem;
