@@ -188,7 +188,7 @@ h1 + p {
   padding-top: clamp(2.5rem, 5vw, 4.5rem);
   border-top: 1px solid var(--tan);
   display: grid;
-  grid-template-columns: 2fr 3fr;
+  grid-template-columns: 1fr 1.15fr;
   align-items: center;
   gap: 5%;
   text-align: left;
@@ -201,11 +201,11 @@ h1 + p {
   letter-spacing: -.035em;
   margin: 0 0 1rem;
 }
-.arrival p { line-height: 1.35; text-wrap: balance; }
+.arrival p { line-height: 1.35; text-wrap: pretty; font-variant-numeric: lining-nums; }
+.arrival a + p { margin-top: 1rem; }
 .arrival a {
   display: inline-block;
   color: inherit;
-  margin-top: .75rem;
   padding-block: .6rem;
   text-decoration-thickness: 1px;
   text-underline-offset: .25em;
@@ -214,7 +214,8 @@ h1 + p {
 .arrival iframe {
   display: block;
   width: 100%;
-  height: clamp(17rem, 26vw, 21rem);
+  height: 100%;
+  min-height: 17rem;
   border: 0;
 }
 
@@ -300,6 +301,8 @@ h2 {
     gap: 1.25rem;
     text-align: center;
   }
+  .arrival p { max-width: 24em; margin-inline: auto; text-wrap: balance; }
+  .arrival iframe { height: 17rem; }
   #programme {
     grid-template-columns: minmax(0, 31rem);
     padding: 4rem 6vw 3rem;

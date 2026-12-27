@@ -7,7 +7,7 @@
   <link rel="icon" href="art/monogram.png" sizes="32x32" type="image/png">
   <link rel="icon" href="art/monogram.svg" sizes="any" type="image/svg+xml">
   <link rel="apple-touch-icon" href="art/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div id="languages" role="group" aria-label="Language" hidden>
@@ -79,8 +79,10 @@
       <section class="arrival" aria-labelledby="arrival-title">
         <div>
           <h3 id="arrival-title">How to arrive</h3>
-          <p>We’ll share more details about getting here soon.</p>
-          <a href="https://www.google.com/maps/place/Z%C3%A1meck%C3%A1+Oran%C5%BEerie+Habrovany/@49.2300469,16.8749742,17z/data=!3m1!4b1!4m6!3m5!1s0x4712efc3360c9785:0xa0c37c54e9b1fdbb!8m2!3d49.2300469!4d16.8775491!16s%2Fg%2F11rdz2dk9g">Open in Google Maps</a>
+          <p id="by-car">Allow 20–&NoBreak;35&nbsp;minutes to drive from Brno, depending on traffic.</p>
+          <a id="map-link" href="https://www.google.com/maps/place/Z%C3%A1meck%C3%A1+Oran%C5%BEerie+Habrovany/@49.2300469,16.8749742,17z/data=!3m1!4b1!4m6!3m5!1s0x4712efc3360c9785:0xa0c37c54e9b1fdbb!8m2!3d49.2300469!4d16.8775491!16s%2Fg%2F11rdz2dk9g">Open in Google Maps</a>
+          <p id="by-bus">Take bus 602 from Brno’s Zvonařka bus station. At Rousínov bus station, change to bus 731 for Habrovany. Buses run infrequently on Saturdays.</p>
+          <a id="bus-link" href="https://idos.cz/">Check bus times on IDOS</a>
         </div>
         <iframe title="Map of Zámecká oranžerie in Habrovany u Brna" loading="lazy"
                 src="https://www.openstreetmap.org/export/embed.html?bbox=16.8743,49.22875,16.8808,49.23135&amp;layer=mapnik&amp;marker=49.2300469,16.8775491"
@@ -100,7 +102,10 @@
         date: ['16. ', 'října', ' 2027'], schedule: 'Sobota · Obřad ve',
         countdown: 'Do začátku obřadu', units: ['Dny', 'Hodiny', 'Minuty', 'Sekundy'],
         place: 'Místo svatby', illustration: 'Oranžerie a její odraz na hladině rybníka',
-        arrival: 'Jak se tam dostat', travelNote: 'Podrobnosti o dopravě brzy doplníme.',
+        arrival: 'Jak se tam dostat',
+        byCar: 'Cesta autem z Brna trvá podle provozu asi 20–\u206035\u00a0minut.',
+        byBus: 'Z brněnské Zvonařky jeďte autobusem 602 do Rousínova. Na autobusovém nádraží přestupte na linku 731 do Habrovan. V sobotu jezdí jen pár spojů.',
+        busLink: 'Vyhledat spoj v IDOSu',
         mapTitle: 'Zámecká oranžerie v Habrovanech u Brna na mapě', mapLink: 'Otevřít v Mapách Google',
         programme: 'Předběžný program',
         events: ['Příjezd hostů', 'Obřad v parku v Habrovanech',
@@ -113,7 +118,10 @@
         date: ['16 de ', 'octubre', ' de 2027'], schedule: 'Sábado · Ceremonia a las',
         countdown: 'Tiempo hasta la ceremonia', units: ['Días', 'Horas', 'Minutos', 'Segundos'],
         place: 'El lugar', illustration: 'La Oranžerie y su reflejo en el estanque',
-        arrival: 'Cómo llegar', travelNote: 'Pronto les compartiremos más detalles sobre cómo llegar.',
+        arrival: 'Cómo llegar',
+        byCar: 'El viaje en auto desde Brno toma unos 20–\u206035\u00a0minutos, según el tráfico.',
+        byBus: 'Tomen el autobús 602 en la central Zvonařka de Brno. En la central de Rousínov, cambien al 731 rumbo a Habrovany. Los sábados hay pocas salidas.',
+        busLink: 'Consultar horarios en IDOS',
         mapTitle: 'Ubicación de Zámecká oranžerie en Habrovany u Brna', mapLink: 'Abrir en Google Maps',
         programme: 'Programa tentativo',
         events: ['Llegada de los invitados', 'Ceremonia en el parque de Habrovany',
@@ -126,7 +134,10 @@
         date: ['16 ', 'October', ' 2027'], schedule: 'Saturday · Ceremony at',
         countdown: 'Time until the ceremony', units: ['Days', 'Hours', 'Minutes', 'Seconds'],
         place: 'The Place', illustration: 'The orangery and its reflection in the pond',
-        arrival: 'How to arrive', travelNote: 'We’ll share more details about getting here soon.',
+        arrival: 'How to arrive',
+        byCar: 'Allow 20–\u206035\u00a0minutes to drive from Brno, depending on traffic.',
+        byBus: 'Take bus 602 from Brno’s Zvonařka bus station. At Rousínov bus station, change to bus 731 for Habrovany. Buses run infrequently on Saturdays.',
+        busLink: 'Check bus times on IDOS',
         mapTitle: 'Map of Zámecká oranžerie in Habrovany u Brna', mapLink: 'Open in Google Maps',
         programme: 'Tentative schedule',
         events: ['Guest arrival', 'Ceremony in the park in Habrovany',
@@ -148,8 +159,10 @@
       document.querySelector('#place-title').textContent = text.place;
       document.querySelector('#place img').alt = text.illustration;
       document.querySelector('#arrival-title').textContent = text.arrival;
-      document.querySelector('.arrival p').textContent = text.travelNote;
-      document.querySelector('.arrival a').textContent = text.mapLink;
+      document.querySelector('#by-car').textContent = text.byCar;
+      document.querySelector('#map-link').textContent = text.mapLink;
+      document.querySelector('#by-bus').textContent = text.byBus;
+      document.querySelector('#bus-link').textContent = text.busLink;
       document.querySelector('.arrival iframe').title = text.mapTitle;
       document.querySelector('#programme-title').textContent = text.programme;
       document.querySelectorAll('#programme li span').forEach((item, i) => {
