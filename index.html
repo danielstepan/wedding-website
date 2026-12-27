@@ -7,7 +7,7 @@
   <link rel="icon" href="art/monogram.png" sizes="32x32" type="image/png">
   <link rel="icon" href="art/monogram.svg" sizes="any" type="image/svg+xml">
   <link rel="apple-touch-icon" href="art/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <div id="languages" role="group" aria-label="Language" hidden>
@@ -45,6 +45,18 @@
         <span><b></b>Minutes</span>
         <span><b></b>Seconds</span>
       </div>
+      <section id="palette" aria-labelledby="palette-title">
+        <h2 id="palette-title">Our wedding colors</h2>
+        <svg viewBox="0 0 292 44" role="img" aria-label="Burgundy, olive green, ivory, tan and dusty pink">
+          <circle cx="22" cy="22" r="21" fill="#672D38"/>
+          <circle cx="84" cy="22" r="21" fill="#687052"/>
+          <circle cx="146" cy="22" r="21" fill="#F1EBDD"/>
+          <circle cx="208" cy="22" r="21" fill="#B99A7B"/>
+          <circle cx="270" cy="22" r="21" fill="#D9BFC0"/>
+        </svg>
+        <p id="palette-note">You’re welcome to match your outfit to these colors, but it’s entirely up to you.</p>
+        <p id="bride-note">Please leave white and ivory for the bride.</p>
+      </section>
       <img class="table" src="art/table.svg" width="539" height="452" alt="">
     </div>
 
@@ -101,6 +113,10 @@
         language: 'Jazyk', title: 'Naše svatba', heading: 'Budeme se brát!',
         date: ['16. ', 'října', ' 2027'], schedule: 'Sobota · Obřad ve',
         countdown: 'Do začátku obřadu', units: ['Dny', 'Hodiny', 'Minuty', 'Sekundy'],
+        palette: 'Barvy naší svatby',
+        colors: 'Vínová, olivově zelená, slonová kost, světle hnědá a starorůžová',
+        paletteNote: 'Pokud se chcete sladit, můžete se při výběru oblečení inspirovat těmito barvami. Je to jen na vás.',
+        brideNote: 'Bílou a odstín ivory prosím nechte nevěstě.',
         place: 'Místo svatby', illustration: 'Oranžerie a její odraz na hladině rybníka',
         arrival: 'Jak se tam dostat',
         byCar: 'Cesta autem z Brna trvá podle provozu asi 20–\u206035\u00a0minut.',
@@ -117,6 +133,10 @@
         language: 'Idioma', title: 'Nuestra boda', heading: '¡Nos casamos!',
         date: ['16 de ', 'octubre', ' de 2027'], schedule: 'Sábado · Ceremonia a las',
         countdown: 'Tiempo hasta la ceremonia', units: ['Días', 'Horas', 'Minutos', 'Segundos'],
+        palette: 'Los colores de nuestra boda',
+        colors: 'Vino, verde olivo, marfil, café claro y rosa viejo',
+        paletteNote: 'Si quieren combinar con nosotros, pueden inspirarse en estos tonos al elegir qué ponerse. Es totalmente opcional.',
+        brideNote: 'Por favor, reserven el blanco y el marfil para la novia.',
         place: 'El lugar', illustration: 'La Oranžerie y su reflejo en el estanque',
         arrival: 'Cómo llegar',
         byCar: 'El viaje en auto desde Brno toma unos 20–\u206035\u00a0minutos, según el tráfico.',
@@ -133,6 +153,10 @@
         language: 'Language', title: 'Our Wedding', heading: 'We’re getting married!',
         date: ['16 ', 'October', ' 2027'], schedule: 'Saturday · Ceremony at',
         countdown: 'Time until the ceremony', units: ['Days', 'Hours', 'Minutes', 'Seconds'],
+        palette: 'Our wedding colors',
+        colors: 'Burgundy, olive green, ivory, tan and dusty pink',
+        paletteNote: 'You’re welcome to match your outfit to these colors, but it’s entirely up to you.',
+        brideNote: 'Please leave white and ivory for the bride.',
         place: 'The Place', illustration: 'The orangery and its reflection in the pond',
         arrival: 'How to arrive',
         byCar: 'Allow 20–\u206035\u00a0minutes to drive from Brno, depending on traffic.',
@@ -156,6 +180,10 @@
       month.textContent = text.date[1];
       document.querySelector('h1 time').replaceChildren(text.date[0], month, text.date[2]);
       document.querySelector('#schedule').textContent = text.schedule;
+      document.querySelector('#palette-title').textContent = text.palette;
+      document.querySelector('#palette svg').setAttribute('aria-label', text.colors);
+      document.querySelector('#palette-note').textContent = text.paletteNote;
+      document.querySelector('#bride-note').textContent = text.brideNote;
       document.querySelector('#place-title').textContent = text.place;
       document.querySelector('#place img').alt = text.illustration;
       document.querySelector('#arrival-title').textContent = text.arrival;

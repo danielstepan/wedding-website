@@ -170,6 +170,27 @@ h1 + p {
   margin-bottom: .6rem;
 }
 
+#palette {
+  margin-top: clamp(3rem, 7svh, 5rem);
+  width: min(42vw, 29rem);
+  font-size: clamp(1.18rem, 1.55vw, 1.38rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+#palette h2 { font-size: clamp(1.95rem, 2.8vw, 2.5rem); }
+#palette svg {
+  display: block;
+  width: min(90%, 18rem);
+  margin: 1.25rem auto;
+  stroke: var(--ivory);
+  stroke-opacity: .38;
+}
+#bride-note {
+  margin-top: .65rem;
+  color: var(--tan);
+  font-style: italic;
+}
+
 /* Venue and directions */
 #place {
   background: var(--ivory);
@@ -296,6 +317,7 @@ h2 {
   html:lang(es) h1 { font-size: clamp(1.75rem, 8vw, 2.9rem); }
   #countdown:not([hidden]) { width: min(100%, 26rem); margin-top: 2rem; }
   #countdown span { letter-spacing: .1em; }
+  #palette { width: min(100%, 26rem); }
   .arrival {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
