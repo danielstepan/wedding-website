@@ -174,16 +174,12 @@ h1 + p {
 #place {
   background: var(--ivory);
   color: #000;
-  isolation: isolate;
   padding: clamp(3.5rem, 6vw, 6rem) 6vw;
 }
 #place figure { margin: 0; }
 #place img {
   width: min(80vw, 34rem);
   margin: .5rem auto;
-  /* Multiply lets the ivory paper show through behind the black lines. */
-  filter: grayscale(1) contrast(2) brightness(1.8) invert(1);
-  mix-blend-mode: multiply;
 }
 .arrival {
   max-width: 58rem;
