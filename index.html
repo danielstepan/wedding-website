@@ -127,6 +127,7 @@
           <div class="menu">
             <p><strong data-copy="beef"></strong> <span data-copy="beefDetails"></span></p>
             <p><strong data-copy="chicken"></strong> <span data-copy="chickenDetails"></span></p>
+            <p id="vegan-dish" hidden><strong data-copy="vegan"></strong> <span data-copy="veganDetails"></span></p>
           </div>
           <div id="guests"></div>
           <div class="companions">
@@ -156,6 +157,7 @@
             <select>
               <option value="svickova" data-copy="beef"></option>
               <option value="chicken" data-copy="chicken"></option>
+              <option value="vegan" data-copy="vegan" hidden disabled></option>
             </select>
           </label>
           <div class="options">
@@ -303,6 +305,6 @@
     }
     updateCountdown();
   </script>
-  <script src="rsvp/form.js?v=2"></script>
+  <script src="rsvp/form.js?v=3"></script>
 </body>
 </html>

@@ -12,12 +12,14 @@
       beefDetails: 'Houskový knedlík, šlehačka a brusinky.',
       chicken: 'Kuřecí prsíčko sous-vide',
       chickenDetails: 'Květákové pyré, glazovaná kořenová zelenina a mačkané brambory.',
+      vegan: 'Veganský bulgur',
+      veganDetails: 'Zeleninový bulgur s quinoou a falafelem. Bulgur obsahuje lepek.',
       you: 'Vaše volba', guest: 'Doprovod', meal: 'Hlavní chod',
       dairy: 'Bez mléka a mléčných výrobků', gluten: 'Bez lepku',
       notes: 'Potravinové alergie a dietní omezení (nepovinné)',
       companions: 'Počet osob v doprovodu', add: '+ Přidat osobu', remove: 'Odebrat osobu',
       hotel: 'Máte zájem o ubytování v okolí?',
-      hotelHelp: 'Zvažujeme ubytování v hotelu v některé z okolních obcí. Dopravu z hotelu na svatbu i zpět bychom zajistili. Zatím jen zjišťujeme zájem.',
+      hotelHelp: 'Pokoj v nedalekém hotelu by měl stát o něco méně než 1 000 Kč. Dopravu z hotelu na svatbu i zpět bychom zajistili. Zatím jen zjišťujeme zájem.',
       yes: 'Ano, máme zájem', no: 'Ne, děkujeme',
       privacy: 'Údaje použijeme jen k přípravě svatby. U dalších hostů prosím sdílejte pouze to, s čím souhlasí.',
       send: 'Odeslat odpověď', sending: 'Odesíláme…',
@@ -34,12 +36,14 @@
       beefDetails: 'Carne de res en salsa cremosa de verduras, con pan checo al vapor, crema batida y arándanos rojos.',
       chicken: 'Pechuga de pollo al vacío',
       chickenDetails: 'Puré de coliflor, verduras de raíz glaseadas y papas machacadas.',
+      vegan: 'Bulgur vegano',
+      veganDetails: 'Bulgur con verduras, quinoa y falafel. El bulgur contiene gluten.',
       you: 'Tu elección', guest: 'Acompañante', meal: 'Plato fuerte',
       dairy: 'Sin lácteos', gluten: 'Sin gluten',
       notes: 'Alergias y restricciones alimentarias (opcional)',
       companions: 'Acompañantes', add: '+ Agregar acompañante', remove: 'Quitar acompañante',
       hotel: '¿Les interesaría hospedarse en un hotel cercano?',
-      hotelHelp: 'Estamos considerando un hotel en una localidad cercana. Nos encargaríamos del transporte del hotel a la boda y de regreso. Por ahora solo queremos saber si les interesa.',
+      hotelHelp: 'Estimamos que la habitación en un hotel cercano costaría un poco menos de 1,000 CZK. Nos encargaríamos del transporte del hotel a la boda y de regreso. Por ahora solo queremos saber si les interesa.',
       yes: 'Sí, nos interesa', no: 'No, gracias',
       privacy: 'Solo usaremos estos datos para organizar la boda. Comparte los datos de tus acompañantes con su permiso.',
       send: 'Enviar respuesta', sending: 'Enviando…',
@@ -56,12 +60,14 @@
       beefDetails: 'Beef in a creamy root vegetable sauce with Czech bread dumplings, whipped cream and cranberries.',
       chicken: 'Sous vide chicken breast',
       chickenDetails: 'Cauliflower purée, glazed root vegetables and crushed potatoes.',
+      vegan: 'Vegan bulgur',
+      veganDetails: 'Vegetable bulgur with quinoa and falafel. Bulgur contains gluten.',
       you: 'Your choice', guest: 'Guest', meal: 'Main course',
       dairy: 'Dairy-free', gluten: 'Gluten-free',
       notes: 'Food allergies and dietary restrictions (optional)',
       companions: 'Accompanying guests', add: '+ Add a guest', remove: 'Remove guest',
       hotel: 'Would you be interested in a nearby hotel?',
-      hotelHelp: 'We’re considering a hotel in a nearby town or village. We’d arrange transport from the hotel to the wedding and back. This is just to gauge interest.',
+      hotelHelp: 'We expect a room at a nearby hotel to cost just under CZK 1,000. We’d arrange transport from the hotel to the wedding and back. This is just to gauge interest.',
       yes: 'Yes, interested', no: 'No, thank you',
       privacy: 'We’ll use these details only to plan our wedding. Please share other guests’ information with their permission.',
       send: 'Send RSVP', sending: 'Sending…',
@@ -76,6 +82,8 @@
   const section = document.querySelector('#rsvp');
   const form = section.querySelector('form');
   const party = form.querySelector('#party');
+  const veganDish = form.querySelector('#vegan-dish');
+  const guestTemplate = section.querySelector('#guest-template').content;
   const guests = form.querySelector('#guests');
   const add = form.querySelector('#add-guest');
   const status = section.querySelector('#reply-status');
@@ -97,7 +105,7 @@
   }
 
   function addGuest() {
-    const guest = section.querySelector('template').content.firstElementChild.cloneNode(true);
+    const guest = guestTemplate.firstElementChild.cloneNode(true);
     const remove = guest.querySelector('.remove');
     const primary = !guests.children.length;
     if (primary) {
@@ -180,9 +188,38 @@
     status.focus();
   });
 
+  function enableVegan() {
+    veganDish.hidden = false;
+    for (const root of [guestTemplate, guests]) {
+      root.querySelectorAll('option[value="vegan"]').forEach(option => {
+        option.hidden = option.disabled = false;
+      });
+    }
+  }
+
+  // The original Apps Script deployment rejects an entire party with a third meal.
+  async function checkMenu() {
+    try {
+      const response = await fetch(endpoint, {credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store'});
+      if (!response.ok) return;
+      const {meals} = await response.json();
+      if (Array.isArray(meals) && meals.includes('vegan')) enableVegan();
+    } catch {
+      // Older deployments have no GET handler. Keep their two accepted meals.
+    }
+  }
+
   if (preview) {
+    enableVegan();
     section.querySelector('.preview').hidden = false;
     form.querySelector('[type=submit]').dataset.copy = 'tryForm';
+  } else {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      checkMenu();
+    }, {rootMargin: '400px'});
+    observer.observe(section);
   }
   form.addEventListener('input', resetAttempt);
   form.addEventListener('change', updateAttendance);
