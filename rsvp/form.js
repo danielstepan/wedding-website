@@ -1,6 +1,6 @@
 (() => {
   // Public Apps Script web app URL only. Never put the spreadsheet URL here.
-  const endpoint = '';
+  const endpoint = 'https://script.google.com/macros/s/AKfycbwE3MPV-wL2ayUgsGlYh9OwvwCyvrW5sRVsVT3yY8W46s1fknVJOyDG7DR9xVkPOEZq/exec';
   const preview = new URLSearchParams(location.search).get('preview') === 'rsvp';
   if (!preview && !endpoint) return;
 
