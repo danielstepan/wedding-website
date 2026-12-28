@@ -374,9 +374,13 @@ h1 + p {
 #rsvp::before { opacity: .7; }
 .rsvp-mark { width: 4.5rem; color: var(--tan); margin-bottom: .75rem; }
 #rsvp h2 {
-  font-size: clamp(2.6rem, 12vw, 4rem);
-  letter-spacing: .35em;
-  margin-bottom: .5rem;
+  font-family: inherit;
+  font-size: clamp(2.7rem, 4.7vw, 4.3rem);
+  line-height: 1.05;
+  letter-spacing: .08em;
+}
+@media (max-width: 52rem) {
+  #rsvp h2 { font-size: clamp(2.2rem, 9vw, 3rem); }
 }
 #rsvp form, #rsvp > p { max-width: 32rem; margin-inline: auto; }
 #rsvp form { text-align: left; margin-top: 2rem; }
