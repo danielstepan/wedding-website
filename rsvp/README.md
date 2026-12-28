@@ -1,0 +1,11 @@
+# Private RSVP spreadsheet
+
+1. Open [script.new](https://script.new) in the Google account that should own the replies. Replace the editor contents with [Code.gs](./Code.gs) and save.
+2. Select **setup** in the function list, click **Run** and authorize spreadsheet access. Look in My Drive for **Samantha & Daniel — Wedding RSVPs**. Keep the spreadsheet restricted. Share only with the people who need the replies.
+3. Choose **Deploy → New deployment → Web app**, execute as **Me**, access **Anyone** (guests don't need Google accounts). Deploy and copy the web app URL ending in `/exec`. Only this write endpoint belongs on the site. Never publish the sheet link, any credentials or responses.
+4. Set `endpoint` in `rsvp/form.js` to that URL. An empty value hides the form. To preview the layout without sending data, append `?preview=rsvp#rsvp` to the wedding page URL. Use fictional information in preview.
+5. Before sharing with guests, test with a fictional party in a signed-out browser and verify the rows in the private sheet. Delete the test rows. A failed or unreadable response should never show a success message. If the script changes, update the deployment to a new version.
+
+Each person gets a row. The first row of each party holds the accompanying guest count and hotel interest. Declines record only the primary name and response metadata. Keep the RSVP tab name and column order intact. Filter on Attending to count meals. To get email notifications, use **Tools → Notification settings → Edit notifications** in Sheets and select changes to the spreadsheet.
+
+The public endpoint accepts submissions from anyone with the URL. It does not expose a read endpoint or verify invitation status. Review unexpected replies and close the deployment after the RSVP period. Limit access to dietary details and delete them when no longer needed.
