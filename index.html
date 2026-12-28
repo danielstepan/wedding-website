@@ -7,7 +7,7 @@
   <link rel="icon" href="art/monogram.png" sizes="32x32" type="image/png">
   <link rel="icon" href="art/monogram.svg" sizes="any" type="image/svg+xml">
   <link rel="apple-touch-icon" href="art/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <div id="languages" role="group" aria-label="Language" hidden>
@@ -57,6 +57,7 @@
         <p id="palette-note">You’re welcome to match your outfit to these colors, but it’s entirely up to you.</p>
         <p id="bride-note">* White and ivory are reserved for the bride.</p>
       </section>
+      <a id="rsvp-link" href="#rsvp" hidden>RSVP</a>
       <img class="table" src="art/table.svg" width="539" height="452" alt="">
     </div>
 
@@ -100,6 +101,73 @@
                 src="https://www.openstreetmap.org/export/embed.html?bbox=16.8743,49.22875,16.8808,49.23135&amp;layer=mapnik&amp;marker=49.2300469,16.8775491"
                 allowfullscreen></iframe>
       </section>
+    </section>
+
+    <section id="rsvp" aria-labelledby="rsvp-title" hidden>
+      <svg class="rsvp-mark" viewBox="164 296 680 680" aria-hidden="true">
+        <use href="art/monogram.svg#sd" fill="currentColor"/>
+      </svg>
+      <h2 id="rsvp-title">RSVP</h2>
+      <p class="preview" data-copy="preview" hidden></p>
+      <form method="post" autocomplete="off">
+        <div hidden><input type="text" name="website" tabindex="-1"></div>
+        <label><span data-copy="fullName"></span>
+          <input name="fullName" type="text" maxlength="150" pattern=".*\S.*" required autocomplete="name">
+        </label>
+        <fieldset>
+          <legend data-copy="attend"></legend>
+          <div class="options">
+            <label><input type="radio" name="attending" value="yes" required><span data-copy="accept"></span></label>
+            <label><input type="radio" name="attending" value="no"><span data-copy="decline"></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset id="party" hidden disabled>
+          <legend data-copy="menu"></legend>
+          <div class="menu">
+            <p><strong data-copy="beef"></strong> <span data-copy="beefDetails"></span></p>
+            <p><strong data-copy="chicken"></strong> <span data-copy="chickenDetails"></span></p>
+          </div>
+          <div id="guests"></div>
+          <div class="companions">
+            <span aria-live="polite"><span data-copy="companions"></span> · <span id="guest-count">0</span></span>
+            <button type="button" id="add-guest" data-copy="add"></button>
+          </div>
+          <fieldset>
+            <legend data-copy="hotel"></legend>
+            <p id="hotel-help" data-copy="hotelHelp"></p>
+            <div class="options">
+              <label><input type="radio" name="hotel" value="yes" required aria-describedby="hotel-help"><span data-copy="yes"></span></label>
+              <label><input type="radio" name="hotel" value="no" aria-describedby="hotel-help"><span data-copy="no"></span></label>
+            </div>
+          </fieldset>
+        </fieldset>
+        <p class="privacy" data-copy="privacy"></p>
+        <button type="submit" data-copy="send"></button>
+      </form>
+      <p id="reply-status" role="status" tabindex="-1"></p>
+      <template id="guest-template">
+        <fieldset class="guest">
+          <legend></legend>
+          <label class="companion-name"><span data-copy="fullName"></span>
+            <input type="text" maxlength="150" pattern=".*\S.*" required>
+          </label>
+          <label><span data-copy="meal"></span>
+            <select>
+              <option value="svickova" data-copy="beef"></option>
+              <option value="chicken" data-copy="chicken"></option>
+            </select>
+          </label>
+          <div class="options">
+            <label><input type="checkbox" class="dairy"><span data-copy="dairy"></span></label>
+            <label><input type="checkbox" class="gluten"><span data-copy="gluten"></span></label>
+          </div>
+          <label><span data-copy="notes"></span>
+            <textarea rows="2" maxlength="1000"></textarea>
+          </label>
+          <button type="button" class="remove" data-copy="remove"></button>
+        </fieldset>
+      </template>
     </section>
   </main>
   <script>
@@ -235,5 +303,6 @@
     }
     updateCountdown();
   </script>
+  <script src="rsvp/form.js"></script>
 </body>
 </html>

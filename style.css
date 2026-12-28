@@ -40,11 +40,11 @@ body {
 }
 img { display: block; height: auto; }
 h1, h2, p { margin: 0; font-weight: normal; }
-.invitation, #programme {
+.invitation, #programme, #rsvp {
   position: relative;
   isolation: isolate;
 }
-.invitation::before, #programme::before {
+.invitation::before, #programme::before, #rsvp::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -64,7 +64,7 @@ h1, h2, p { margin: 0; font-weight: normal; }
   display: flex;
   gap: .25rem;
 }
-button {
+#languages button {
   background: transparent;
   padding: .4rem;
   border: none;
@@ -75,22 +75,22 @@ button {
   min-height: 48px;
   cursor: pointer;
 }
-button svg, button img {
+#languages button svg, #languages button img {
   display: block;
   width: 22px;
   margin: 0 auto 5px;
   border-radius: 1px;
 }
-button::after {
+#languages button::after {
   content: "";
   display: block;
   width: 22px;
   margin: 4px auto 0;
   border-bottom: 1px solid transparent;
 }
-button[aria-pressed="true"]::after { border-color: var(--ivory); }
-button:hover { background: #fff9e911; }
-button:focus-visible { outline: 2px solid currentColor; }
+#languages button[aria-pressed="true"]::after { border-color: var(--ivory); }
+#languages button:hover { background: #fff9e911; }
+#languages button:focus-visible { outline: 2px solid currentColor; }
 
 /* The invitation */
 .invitation {
@@ -339,10 +339,115 @@ h2 {
 }
 @media (max-width: 29rem) {
   #languages:not([hidden]) { gap: 0; right: .25rem; top: .5rem; }
-  button { min-width: 35px; padding: 3px; }
-  button svg, button img, button::after { width: 20px; }
+  #languages button { min-width: 35px; padding: 3px; }
+  #languages button svg, #languages button img, #languages button::after { width: 20px; }
 }
 @media (max-width: 21rem) {
   #countdown span { letter-spacing: .03em; }
   #countdown b { font-size: 2.05rem; }
 }
+
+/* Reply card */
+#rsvp-link {
+  color: inherit;
+  font-size: 1.15rem;
+  letter-spacing: .16em;
+  text-underline-offset: .35em;
+  text-decoration-thickness: 1px;
+  padding: .8rem 1rem;
+  margin-top: 1rem;
+}
+#rsvp {
+  background: var(--burgundy);
+  font-variant-numeric: lining-nums;
+  padding: clamp(3rem, 6vw, 6rem) 6vw;
+  font-size: clamp(1.18rem, 1.6vw, 1.4rem);
+  line-height: 1.35;
+}
+#rsvp::before { opacity: .7; }
+.rsvp-mark { width: 4.5rem; color: var(--tan); margin-bottom: .75rem; }
+#rsvp h2 { font-style: normal; letter-spacing: .08em; }
+#rsvp form, #rsvp > p { max-width: 32rem; margin-inline: auto; }
+#rsvp form { text-align: left; margin-top: 2rem; }
+#rsvp fieldset { margin: 0; border: 0; min-width: 0; padding: 0; }
+#rsvp legend {
+  padding: 1.6rem 0 .45rem;
+  font-size: 1.35em;
+  font-style: italic;
+  line-height: 1.15;
+}
+#rsvp label { display: block; }
+#rsvp input[type=text], #rsvp select, #rsvp textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #e7cda599;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: .4rem .55rem;
+  margin-top: .35rem;
+}
+#rsvp input[type=text] { padding-inline: 0; border-width: 0 0 1px; }
+#rsvp textarea { resize: vertical; }
+#rsvp select { background: var(--ivory); color: black; }
+#rsvp .options, #rsvp .companions {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.6rem;
+  align-items: center;
+}
+#rsvp .options label {
+  display: flex;
+  gap: .55rem;
+  align-items: center;
+  cursor: pointer;
+  min-height: 46px;
+}
+#rsvp .options input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--tan); }
+#rsvp .menu, #rsvp .companions {
+  padding-block: 1rem;
+  border-block: 1px solid #e7cda566;
+}
+#rsvp .menu { margin-top: .5rem; }
+#rsvp strong { display: block; color: var(--tan); font: italic 1.15em/1.3 Cormorant, Georgia, serif; }
+#rsvp .menu p + p { margin-top: .8rem; }
+#rsvp .guest { padding-bottom: 1.3rem; }
+#rsvp .guest legend { color: var(--tan); padding-bottom: .85rem; }
+#rsvp .guest .options { margin-block: .35rem .7rem; }
+#rsvp .companion-name { margin-bottom: 1rem; }
+#rsvp .companions { justify-content: space-between; padding-block: .85rem; }
+#rsvp .remove { margin-top: .35rem; }
+#rsvp button {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  letter-spacing: normal;
+  color: var(--tan);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+#rsvp button:hover { color: var(--ivory); }
+#rsvp button[type=submit] {
+  display: block;
+  background: var(--ivory);
+  color: var(--burgundy);
+  margin: 1.4rem auto 0;
+  padding: .65rem 2.4rem;
+  text-decoration: none;
+}
+#rsvp button[type=submit]:hover { background: var(--tan); }
+#rsvp :focus-visible, #rsvp-link:focus-visible { outline: 2px solid var(--tan); outline-offset: 4px; }
+#rsvp .privacy, #rsvp .preview, #reply-status:not(:empty) {
+  text-align: center;
+  text-wrap: balance;
+  margin-top: 1.4rem;
+}
+#rsvp .privacy, #rsvp .preview { font-size: .94em; color: var(--tan); font-style: italic; }
+#rsvp #hotel-help { margin-bottom: .4rem; }
