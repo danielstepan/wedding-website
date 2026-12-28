@@ -8,14 +8,14 @@
     cs: {
       fullName: 'Jméno a příjmení', attend: 'Oslavíte to s námi?',
       accept: 'Ano, přijdu', decline: 'Bohužel nepřijdu',
-      menu: 'Svatební oběd', beef: 'Svatební svíčková',
+      menu: 'Vyberte pro každého jeden hlavní chod', beef: 'Svatební svíčková',
       beefDetails: 'Houskový knedlík, šlehačka a brusinky.',
       chicken: 'Kuřecí prsíčko sous-vide',
       chickenDetails: 'Květákové pyré, glazovaná kořenová zelenina a mačkané brambory.',
       vegan: 'Veganský bulgur',
       veganDetails: 'Zeleninový bulgur s quinoou a falafelem. Bulgur obsahuje lepek.',
       you: 'Vaše volba', guest: 'Doprovod', meal: 'Hlavní chod',
-      dairy: 'Bez mléka a mléčných výrobků', gluten: 'Bez lepku',
+      kidsPortion: 'Dětská porce',
       notes: 'Potravinové alergie a dietní omezení (nepovinné)',
       companions: 'Počet osob v doprovodu', add: '+ Přidat osobu', remove: 'Odebrat osobu',
       hotel: 'Máte zájem o ubytování v okolí?',
@@ -32,14 +32,14 @@
     es: {
       fullName: 'Nombre y apellidos', attend: '¿Nos acompañas en nuestra boda?',
       accept: 'Sí, ahí estaré', decline: 'No podré asistir',
-      menu: 'Menú de la boda', beef: 'Svíčková de boda',
+      menu: 'Elige un plato fuerte por persona', beef: 'Svíčková de boda',
       beefDetails: 'Carne de res en salsa cremosa de verduras, con pan checo al vapor, crema batida y arándanos rojos.',
       chicken: 'Pechuga de pollo al vacío',
       chickenDetails: 'Puré de coliflor, verduras de raíz glaseadas y papas machacadas.',
       vegan: 'Bulgur vegano',
       veganDetails: 'Bulgur con verduras, quinoa y falafel. El bulgur contiene gluten.',
       you: 'Tu elección', guest: 'Acompañante', meal: 'Plato fuerte',
-      dairy: 'Sin lácteos', gluten: 'Sin gluten',
+      kidsPortion: 'Porción infantil',
       notes: 'Alergias y restricciones alimentarias (opcional)',
       companions: 'Acompañantes', add: '+ Agregar acompañante', remove: 'Quitar acompañante',
       hotel: '¿Les interesaría hospedarse en un hotel cercano?',
@@ -56,14 +56,14 @@
     en: {
       fullName: 'Full name', attend: 'Will you celebrate with us?',
       accept: 'I’ll be there', decline: 'I can’t make it',
-      menu: 'Wedding lunch', beef: 'Wedding svíčková',
+      menu: 'Choose one main course per person', beef: 'Wedding svíčková',
       beefDetails: 'Beef in a creamy root vegetable sauce with Czech bread dumplings, whipped cream and cranberries.',
       chicken: 'Sous vide chicken breast',
       chickenDetails: 'Cauliflower purée, glazed root vegetables and crushed potatoes.',
       vegan: 'Vegan bulgur',
       veganDetails: 'Vegetable bulgur with quinoa and falafel. Bulgur contains gluten.',
       you: 'Your choice', guest: 'Guest', meal: 'Main course',
-      dairy: 'Dairy-free', gluten: 'Gluten-free',
+      kidsPortion: 'Kids’ portion',
       notes: 'Food allergies and dietary restrictions (optional)',
       companions: 'Accompanying guests', add: '+ Add a guest', remove: 'Remove guest',
       hotel: 'Would you be interested in a nearby hotel?',
@@ -84,6 +84,9 @@
   const party = form.querySelector('#party');
   const veganDish = form.querySelector('#vegan-dish');
   const guestTemplate = section.querySelector('#guest-template').content;
+  // Reserve space for the portion label within the deployed script's notes limit.
+  const kidsPrefix = 'Kids’ portion\n';
+  guestTemplate.querySelector('textarea').maxLength -= kidsPrefix.length;
   const guests = form.querySelector('#guests');
   const add = form.querySelector('#add-guest');
   const status = section.querySelector('#reply-status');
@@ -146,9 +149,11 @@
       reply.guests = [...guests.children].map((guest, index) => ({
         name: index ? guest.querySelector('input').value.trim() : name,
         meal: guest.querySelector('select').value,
-        dairyFree: guest.querySelector('.dairy').checked,
-        glutenFree: guest.querySelector('.gluten').checked,
-        notes: guest.querySelector('textarea').value.trim()
+        // The deployed Apps Script requires both legacy flags and stores portions in notes.
+        dairyFree: false,
+        glutenFree: false,
+        notes: (guest.querySelector('.kids-portion').checked ? kidsPrefix : '') +
+          guest.querySelector('textarea').value.trim()
       }));
     }
     return reply;

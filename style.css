@@ -371,6 +371,7 @@ h2 {
 #rsvp form { text-align: left; margin-top: 2rem; }
 #rsvp fieldset { margin: 0; border: 0; min-width: 0; padding: 0; }
 #rsvp legend {
+  text-wrap: balance;
   padding: 1.6rem 0 .45rem;
   font-size: 1.35em;
   font-style: italic;

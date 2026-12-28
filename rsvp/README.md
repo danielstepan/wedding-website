@@ -16,4 +16,6 @@ Open the existing `/exec` URL in a signed-out window. The updated version return
 
 Each person gets a row. The first row of each party holds the accompanying guest count and hotel interest. Declines record only the primary name and response metadata. Keep the RSVP tab name and column order intact. Filter on Attending to count meals. To get email notifications, use **Tools → Notification settings → Edit notifications** in Sheets and select changes to the spreadsheet.
 
+For new replies, filter **Restrictions and allergies** for cells starting with **Kids’ portion**. Any dietary notes follow on the next line. The older Dairy-free and Gluten-free columns now default to No because the form no longer asks those questions. Always use the written notes for dietary needs.
+
 The public endpoint accepts submissions from anyone with the URL. It does not expose a read endpoint or verify invitation status. Review unexpected replies and close the deployment after the RSVP period. Limit access to dietary details and delete them when no longer needed.
