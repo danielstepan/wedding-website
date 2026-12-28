@@ -1,5 +1,13 @@
 # Private RSVP spreadsheet
 
+## Updating the existing deployment
+
+Replace the code in the existing Apps Script project with [Code.gs](./Code.gs) and save. Choose **Deploy → Manage deployments → Edit (pencil) → New version → Deploy**. This keeps the same web app URL, sheet and existing replies. You do not need to run setup again.
+
+Open the existing `/exec` URL in a signed-out window. The updated version returns a public list of meal codes including `vegan`, without reading the sheet. The live form enables the third meal when the script confirms support. The preview always shows all three.
+
+## First-time setup
+
 1. Open [script.new](https://script.new) in the Google account that should own the replies. Replace the editor contents with [Code.gs](./Code.gs) and save.
 2. Select **setup** in the function list, click **Run** and authorize spreadsheet access. Look in My Drive for **Samantha & Daniel — Wedding RSVPs**. Keep the spreadsheet restricted. Share only with the people who need the replies.
 3. Choose **Deploy → New deployment → Web app**, execute as **Me**, access **Anyone** (guests don't need Google accounts). Deploy and copy the web app URL ending in `/exec`. Only this write endpoint belongs on the site. Never publish the sheet link, any credentials or responses.

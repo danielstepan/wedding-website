@@ -1,3 +1,15 @@
+const meals = new Map([
+  ['svickova', 'Svíčková'],
+  ['chicken', 'Chicken'],
+  ['vegan', 'Vegan — bulgur, quinoa and falafel']
+]);
+
+// Only advertise accepted meal codes. Never read or return spreadsheet data.
+function doGet() {
+  return ContentService.createTextOutput(JSON.stringify({meals: Array.from(meals.keys())}))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
 // Run setup once from the Apps Script editor. Keep the created spreadsheet private.
 function setup() {
   const config = PropertiesService.getScriptProperties();
@@ -49,9 +61,9 @@ function rows_(data) {
     throw new Error('Invalid party');
   }
   return data.guests.map((guest, index) => {
-    if (!['svickova', 'chicken'].includes(guest.meal)) throw new Error('Invalid meal');
+    if (!meals.has(guest.meal)) throw new Error('Invalid meal');
     return [timestamp, cell_(guest.name, 150, true), attending, primary,
-      index === 0 ? data.guests.length - 1 : '', guest.meal === 'svickova' ? 'Svíčková' : 'Chicken',
+      index === 0 ? data.guests.length - 1 : '', meals.get(guest.meal),
       answer_(guest.dairyFree), answer_(guest.glutenFree), cell_(guest.notes, 1000, false),
       index === 0 ? answer_(data.hotel) : '', data.language, data.id];
   });
