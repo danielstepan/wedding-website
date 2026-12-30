@@ -6,7 +6,7 @@
 
   const copy = {
     cs: {
-      fullName: 'Jméno a příjmení', attend: 'Oslavíte to s námi?',
+      fullName: 'Jméno a příjmení', email: 'Váš e-mail', attend: 'Oslavíte to s námi?',
       accept: 'Ano, přijdu', decline: 'Bohužel nepřijdu',
       menu: 'Vyberte pro každého jeden hlavní chod', beef: 'Svatební svíčková',
       beefDetails: 'Houskový knedlík, šlehačka a brusinky.',
@@ -30,7 +30,7 @@
       tryForm: 'Vyzkoušet formulář', checked: 'Formulář je vyplněný. V náhledu se nic neodesílá.'
     },
     es: {
-      fullName: 'Nombre y apellidos', attend: '¿Nos acompañas en nuestra boda?',
+      fullName: 'Nombre y apellidos', email: 'Tu correo electrónico', attend: '¿Nos acompañas en nuestra boda?',
       accept: 'Sí, ahí estaré', decline: 'No podré asistir',
       menu: 'Elige un plato fuerte por persona', beef: 'Svíčková de boda',
       beefDetails: 'Carne de res en salsa cremosa de verduras, con pan checo al vapor, crema batida y arándanos rojos.',
@@ -54,7 +54,7 @@
       tryForm: 'Probar el formulario', checked: 'El formulario está completo. No se envió ninguna respuesta.'
     },
     en: {
-      fullName: 'Full name', attend: 'Will you celebrate with us?',
+      fullName: 'Full name', email: 'Your email address', attend: 'Will you celebrate with us?',
       accept: 'I’ll be there', decline: 'I can’t make it',
       menu: 'Choose one main course per person', beef: 'Wedding svíčková',
       beefDetails: 'Beef in a creamy root vegetable sauce with Czech bread dumplings, whipped cream and cranberries.',
@@ -81,6 +81,7 @@
 
   const section = document.querySelector('#rsvp');
   const form = section.querySelector('form');
+  const email = form.elements.email;
   const party = form.querySelector('#party');
   const veganDish = form.querySelector('#vegan-dish');
   const guestTemplate = section.querySelector('#guest-template').content;
@@ -144,6 +145,7 @@
       name, attending: attending(), website: form.elements.website.value,
       language: language(), id: responseId ??= crypto.randomUUID()
     };
+    if (!email.disabled) reply.email = email.value.trim();
     if (reply.attending) {
       reply.hotel = form.elements.hotel.value === 'yes';
       reply.guests = [...guests.children].map((guest, index) => ({
@@ -177,7 +179,17 @@
           method: 'POST', body: JSON.stringify(reply), credentials: 'omit',
           referrerPolicy: 'no-referrer', signal: controller.signal
         });
-        if (!result.ok || (await result.json()).ok !== true) throw new Error('Unconfirmed');
+        if (!result.ok) throw new Error('Unconfirmed');
+        const response = await result.json();
+        // The guest may have submitted before the capabilities check completed.
+        if (response.emailRequired && !reply.email) {
+          enableEmail();
+          resetAttempt();
+          form.inert = false;
+          email.reportValidity();
+          return;
+        }
+        if (response.ok !== true) throw new Error('Unconfirmed');
         form.hidden = true;
         message = reply.attending ? 'accepted' : 'declined';
         form.reset();
@@ -193,6 +205,11 @@
     status.focus();
   });
 
+  function enableEmail() {
+    form.querySelector('#contact-email').hidden = false;
+    email.disabled = false;
+  }
+
   function enableVegan() {
     veganDish.hidden = false;
     for (const root of [guestTemplate, guests]) {
@@ -202,12 +219,13 @@
     }
   }
 
-  // The original Apps Script deployment rejects an entire party with a third meal.
-  async function checkMenu() {
+  // Older deployments ignore email or reject an entire party with a third meal.
+  async function checkCapabilities() {
     try {
       const response = await fetch(endpoint, {credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store'});
       if (!response.ok) return;
-      const {meals} = await response.json();
+      const {meals, emailRequired} = await response.json();
+      if (emailRequired === true) enableEmail();
       if (Array.isArray(meals) && meals.includes('vegan')) enableVegan();
     } catch {
       // Older deployments have no GET handler. Keep their two accepted meals.
@@ -215,6 +233,7 @@
   }
 
   if (preview) {
+    enableEmail();
     enableVegan();
     section.querySelector('.preview').hidden = false;
     form.querySelector('[type=submit]').dataset.copy = 'tryForm';
@@ -222,7 +241,7 @@
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
-      checkMenu();
+      checkCapabilities();
     }, {rootMargin: '400px'});
     observer.observe(section);
   }

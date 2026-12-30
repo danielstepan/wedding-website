@@ -4,7 +4,7 @@
 
 Replace the code in the existing Apps Script project with [Code.gs](./Code.gs) and save. Choose **Deploy → Manage deployments → Edit (pencil) → New version → Deploy**. This keeps the same web app URL, sheet and existing replies. You do not need to run setup again.
 
-Open the existing `/exec` URL in a signed-out window. The updated version returns a public list of meal codes including `vegan`, without reading the sheet. The live form enables the third meal when the script confirms support. The preview always shows all three.
+Leave column M free for **Email**. The first new reply adds the header automatically, without changing earlier replies. Open the existing `/exec` URL in a signed-out window. The updated version returns `"emailRequired":true` and the supported meal codes, without reading the sheet. The live form enables email collection and the vegan option when the script confirms support. The preview always shows both.
 
 ## First-time setup
 
@@ -14,7 +14,7 @@ Open the existing `/exec` URL in a signed-out window. The updated version return
 4. Set `endpoint` in `rsvp/form.js` to that URL. An empty value hides the form. To preview the layout without sending data, append `?preview=rsvp#rsvp` to the wedding page URL. Use fictional information in preview.
 5. Before sharing with guests, test with a fictional party in a signed-out browser and verify the rows in the private sheet. Delete the test rows. A failed or unreadable response should never show a success message. If the script changes, update the deployment to a new version.
 
-Each person gets a row. The first row of each party holds the accompanying guest count and hotel interest. Declines record only the primary name and response metadata. Keep the RSVP tab name and column order intact. Filter on Attending to count meals. To get email notifications, use **Tools → Notification settings → Edit notifications** in Sheets and select changes to the spreadsheet.
+Each person gets a row. Only the first row of each party holds the email address, accompanying guest count and hotel interest. Declines record the primary name, email and response metadata. Keep the RSVP tab name and column order intact. Filter on Attending to count meals. To get email notifications, use **Tools → Notification settings → Edit notifications** in Sheets and select changes to the spreadsheet.
 
 For new replies, filter **Restrictions and allergies** for cells starting with **Kids’ portion**. Any dietary notes follow on the next line. The older Dairy-free and Gluten-free columns now default to No because the form no longer asks those questions. Always use the written notes for dietary needs.
 

@@ -7,7 +7,7 @@
   <link rel="icon" href="art/monogram.png" sizes="32x32" type="image/png">
   <link rel="icon" href="art/monogram.svg" sizes="any" type="image/svg+xml">
   <link rel="apple-touch-icon" href="art/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <div id="languages" role="group" aria-label="Language" hidden>
@@ -114,6 +114,11 @@
         <label><span data-copy="fullName"></span>
           <input name="fullName" type="text" maxlength="150" pattern=".*\S.*" required autocomplete="name">
         </label>
+        <div id="contact-email" hidden>
+          <label><span data-copy="email"></span>
+            <input name="email" type="email" autocomplete="email" maxlength="254" pattern=".+@.+\..+" required disabled>
+          </label>
+        </div>
         <fieldset>
           <legend data-copy="attend"></legend>
           <div class="options">
@@ -304,6 +309,6 @@
     }
     updateCountdown();
   </script>
-  <script src="rsvp/form.js?v=4"></script>
+  <script src="rsvp/form.js?v=5"></script>
 </body>
 </html>

@@ -4,10 +4,14 @@ const meals = new Map([
   ['vegan', 'Vegan — bulgur, quinoa and falafel']
 ]);
 
-// Only advertise accepted meal codes. Never read or return spreadsheet data.
-function doGet() {
-  return ContentService.createTextOutput(JSON.stringify({meals: Array.from(meals.keys())}))
+function json_(value) {
+  return ContentService.createTextOutput(JSON.stringify(value))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+// Only advertise form capabilities. Never read or return spreadsheet data.
+function doGet() {
+  return json_({meals: Array.from(meals.keys()), emailRequired: true});
 }
 
 // Run setup once from the Apps Script editor. Keep the created spreadsheet private.
@@ -20,7 +24,7 @@ function setup() {
   const headers = [
     'Submitted', 'Full name', 'Attending', 'Party contact', 'Accompanying guests',
     'Meal', 'Dairy-free', 'Gluten-free', 'Restrictions and allergies',
-    'Hotel interest (party)', 'Language', 'Response ID'
+    'Hotel interest (party)', 'Language', 'Response ID', 'Email'
   ];
   sheet.getRange(1, 1, 1, headers.length).setValues([headers])
     .setBackground('#672D38').setFontColor('#FFF9E9').setFontWeight('bold');
@@ -54,8 +58,10 @@ function rows_(data) {
   const timestamp = new Date();
   const attending = answer_(data.attending);
   const primary = cell_(data.name, 150, true);
+  const email = cell_(data.email, 254, true);
+  if (!/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email)) throw new Error('Invalid email');
   if (!data.attending) {
-    return [[timestamp, primary, attending, primary, 0, '', '', '', '', '', data.language, data.id]];
+    return [[timestamp, primary, attending, primary, 0, '', '', '', '', '', data.language, data.id, email]];
   }
   if (!Array.isArray(data.guests) || !data.guests.length || data.guests[0].name !== data.name) {
     throw new Error('Invalid party');
@@ -65,7 +71,7 @@ function rows_(data) {
     return [timestamp, cell_(guest.name, 150, true), attending, primary,
       index === 0 ? data.guests.length - 1 : '', meals.get(guest.meal),
       answer_(guest.dairyFree), answer_(guest.glutenFree), cell_(guest.notes, 1000, false),
-      index === 0 ? answer_(data.hotel) : '', data.language, data.id];
+      index === 0 ? answer_(data.hotel) : '', data.language, data.id, index === 0 ? email : ''];
   });
 }
 
@@ -75,10 +81,19 @@ function doPost(event) {
   try {
     if (event.postData.length > 65536) throw new Error('Request too large');
     const data = JSON.parse(event.postData.contents);
+    if (!data.email) return json_({ok: false, emailRequired: true});
     const rows = rows_(data);
     lock.waitLock(10000);
     const id = PropertiesService.getScriptProperties().getProperty('sheetId');
     const sheet = SpreadsheetApp.openById(id).getSheetByName('RSVP');
+    // Upgrade existing sheets without moving response IDs or overwriting custom columns.
+    const header = sheet.getRange('M1');
+    if (header.isBlank()) {
+      header.setValue('Email').setBackground('#672D38').setFontColor('#FFF9E9').setFontWeight('bold');
+      sheet.setColumnWidth(13, 260);
+    } else if (header.getValue() !== 'Email') {
+      throw new Error('Column M is in use');
+    }
     const last = sheet.getLastRow();
     // A retry after a lost response must not add the same party twice.
     if (!sheet.getRange(1, 12, last, 1).createTextFinder(data.id).matchEntireCell(true).findNext()) {
@@ -92,6 +107,5 @@ function doPost(event) {
   } finally {
     if (lock.hasLock()) lock.releaseLock();
   }
-  return ContentService.createTextOutput(JSON.stringify({ok}))
-    .setMimeType(ContentService.MimeType.JSON);
+  return json_({ok});
 }

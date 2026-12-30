@@ -393,7 +393,8 @@ h1 + p {
   line-height: 1.15;
 }
 #rsvp label { display: block; }
-#rsvp input[type=text], #rsvp select, #rsvp textarea {
+#contact-email { margin-top: 1rem; }
+#rsvp input:is([type=text], [type=email]), #rsvp select, #rsvp textarea {
   display: block;
   width: 100%;
   min-height: 46px;
@@ -405,7 +406,7 @@ h1 + p {
   padding: .4rem .55rem;
   margin-top: .35rem;
 }
-#rsvp input[type=text] { padding-inline: 0; border-width: 0 0 1px; }
+#rsvp input:is([type=text], [type=email]) { padding-inline: 0; border-width: 0 0 1px; }
 #rsvp textarea { resize: vertical; }
 #rsvp select { background: var(--ivory); color: black; }
 #rsvp .options, #rsvp .companions {
