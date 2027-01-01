@@ -7,7 +7,7 @@
   <link rel="icon" href="art/monogram.png" sizes="32x32" type="image/png">
   <link rel="icon" href="art/monogram.svg" sizes="any" type="image/svg+xml">
   <link rel="apple-touch-icon" href="art/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <div id="languages" role="group" aria-label="Language" hidden>
@@ -57,7 +57,7 @@
         <p id="palette-note">You’re welcome to match your outfit to these colors, but it’s entirely up to you.</p>
         <p id="bride-note">* White and ivory are reserved for the bride.</p>
       </section>
-      <a id="rsvp-link" href="#rsvp" hidden>RSVP</a>
+      <a id="rsvp-link" href="#rsvp" hidden>Confirm Your Attendance</a>
       <img class="table" src="art/table.svg" width="539" height="452" alt="">
     </div>
 
@@ -65,13 +65,17 @@
       <div>
         <h2 id="programme-title">Tentative Schedule</h2>
         <ol>
-          <li><time datetime="12:30">≈ 12:30</time><span>Guest arrival</span></li>
-          <li><time datetime="13:00">13:00</time><span>Ceremony in the park in Habrovany</span></li>
-          <li><span>Group photos</span></li>
-          <li><span>Back to the orangery for wedding traditions</span></li>
-          <li><span>Lunch</span></li>
+          <li><time datetime="12:30">12:30</time><span>Guest arrival</span></li>
+          <li><time datetime="13:00">13:00</time><span>Civil ceremony</span></li>
+          <li><time datetime="13:50">13:50</time><span>Photos with family and guests</span></li>
+          <li><time datetime="14:30">14:30</time><span>Welcome and lunch at the orangery</span></li>
+          <li><time datetime="15:45">15:45</time><span>Cake cutting</span></li>
+          <li><time datetime="16:15">16:15</time><span>Wedding traditions and games</span></li>
+          <li><time datetime="16:45">16:45</time><span>Photos of the newlyweds</span></li>
+          <li><time datetime="18:00">18:00</time><span>The party and dancing begin</span></li>
+          <li><time datetime="20:00">20:00</time><span>Evening buffet</span></li>
+          <li><time datetime="20:45">20:45</time><span>The party continues</span></li>
         </ol>
-        <p>We’ll share the rest of the day’s plans soon.</p>
       </div>
       <svg class="coupe" viewBox="0 0 419 628" aria-hidden="true">
         <image href="art/coupe.svg" width="419" height="628"/>
@@ -107,7 +111,7 @@
       <svg class="rsvp-mark" viewBox="164 296 680 680" aria-hidden="true">
         <use href="art/monogram.svg#sd" fill="currentColor"/>
       </svg>
-      <h2 id="rsvp-title">RSVP</h2>
+      <h2 id="rsvp-title">Confirm Your Attendance</h2>
       <p class="preview" data-copy="preview" hidden></p>
       <form method="post" autocomplete="off">
         <div hidden><input type="text" name="website" tabindex="-1"></div>
@@ -198,10 +202,14 @@
         busLink: 'Vyhledat spoj v IDOSu',
         mapTitle: 'Zámecká oranžerie v Habrovanech u Brna na mapě', mapLink: 'Otevřít v Mapách Google',
         programme: 'Předběžný program',
-        events: ['Příjezd hostů', 'Obřad v parku v Habrovanech',
-          'Společné focení',
-          'Návrat do oranžerie a svatební tradice', 'Svatební oběd'],
-        note: 'Zbytek programu ještě ladíme. Podrobnosti doplníme později.'
+        events: [
+          'Příjezd hostů', 'Civilní obřad',
+          'Focení s\xa0rodinou a\xa0hosty', 'Přivítání v\xa0oranžerii a\xa0svatební oběd',
+          'Krájení svatebního dortu', 'Svatební tradice a\xa0hry',
+          'Focení novomanželů', 'Začátek večerní zábavy a\xa0tance',
+          'Večerní raut', 'Zábava pokračuje'
+        ],
+        attendance: 'Potvrzení účasti'
       },
       es: {
         language: 'Idioma', title: 'Nuestra boda', heading: '¡Nos casamos!',
@@ -218,10 +226,14 @@
         busLink: 'Consultar horarios en IDOS',
         mapTitle: 'Ubicación de Zámecká oranžerie en Habrovany u Brna', mapLink: 'Abrir en Google Maps',
         programme: 'Programa tentativo',
-        events: ['Llegada de los invitados', 'Ceremonia en el parque de Habrovany',
-          'Fotos en grupo',
-          'Regreso a la Oranžerie para las tradiciones de la boda', 'Comida'],
-        note: 'Aún estamos preparando el resto del programa. Pronto les contaremos más.'
+        events: [
+          'Llegada de invitados', 'Ceremonia civil',
+          'Fotografías con familiares e invitados', 'Recepción en la Oranžerie y almuerzo',
+          'Corte del pastel', 'Tradiciones y juegos',
+          'Fotografías de pareja', 'Inicio de la fiesta y baile',
+          'Buffet nocturno', 'La fiesta continúa'
+        ],
+        attendance: 'Confirmación de asistencia'
       },
       en: {
         language: 'Language', title: 'Our Wedding', heading: 'We’re getting married!',
@@ -238,10 +250,14 @@
         busLink: 'Check bus times on IDOS',
         mapTitle: 'Map of Zámecká oranžerie in Habrovany u Brna', mapLink: 'Open in Google Maps',
         programme: 'Tentative Schedule',
-        events: ['Guest arrival', 'Ceremony in the park in Habrovany',
-          'Group photos',
-          'Back to the orangery for wedding traditions', 'Lunch'],
-        note: 'We’ll share the rest of the day’s plans soon.'
+        events: [
+          'Guest arrival', 'Civil ceremony',
+          'Photos with family and guests', 'Welcome and lunch at the orangery',
+          'Cake cutting', 'Wedding traditions and games',
+          'Photos of the newlyweds', 'The party and dancing begin',
+          'Evening buffet', 'The party continues'
+        ],
+        attendance: 'Confirm Your Attendance'
       }
     };
 
@@ -270,7 +286,8 @@
       document.querySelectorAll('#programme li span').forEach((item, i) => {
         item.textContent = text.events[i];
       });
-      document.querySelector('#programme p').textContent = text.note;
+      document.querySelector('#rsvp-link').textContent = text.attendance;
+      document.querySelector('#rsvp-title').textContent = text.attendance;
       timer.setAttribute('aria-label', text.countdown);
       digits.forEach((digit, i) => { digit.nextSibling.textContent = text.units[i]; });
       languages.setAttribute('aria-label', text.language);
@@ -309,6 +326,6 @@
     }
     updateCountdown();
   </script>
-  <script src="rsvp/form.js?v=5"></script>
+  <script src="rsvp/form.js?v=6"></script>
 </body>
 </html>

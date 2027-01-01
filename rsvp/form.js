@@ -70,12 +70,12 @@
       hotelHelp: 'We expect a room at a nearby hotel to cost just under CZK 1,000. We’d arrange transport from the hotel to the wedding and back. This is just to gauge interest.',
       yes: 'Yes, interested', no: 'No, thank you',
       privacy: 'We’ll use these details only to plan our wedding. Please share other guests’ information with their permission.',
-      send: 'Send RSVP', sending: 'Sending…',
-      accepted: 'Thank you for your RSVP. We can’t wait to celebrate with you!',
+      send: 'Send reply', sending: 'Sending…',
+      accepted: 'Thank you for your reply. We can’t wait to celebrate with you!',
       declined: 'Thank you for letting us know. We’ll miss you!',
-      error: 'We couldn’t confirm receipt of your RSVP. Please try again.',
+      error: 'We couldn’t confirm receipt of your reply. Please try again.',
       preview: 'Preview only. Nothing will be sent or saved.',
-      tryForm: 'Try the form', checked: 'The form is complete. No RSVP was sent in this preview.'
+      tryForm: 'Try the form', checked: 'The form is complete. No reply was sent in this preview.'
     }
   };
 
